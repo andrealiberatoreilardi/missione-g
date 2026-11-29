@@ -126,7 +126,7 @@ h2{font-size:clamp(26px,7.4vw,36px)}
 .dest{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(46px,15vw,80px);line-height:1;letter-spacing:.02em;display:flex;text-shadow:0 5px 0 rgba(10,61,115,.35),0 18px 50px rgba(0,40,100,.5)}
 .dest span{display:inline-block}
 .geo{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem;text-shadow:0 2px 10px rgba(0,40,100,.5)}
-.pass{width:100%;background:#fff;color:#17324d;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 30px 60px -18px rgba(0,30,80,.55);text-align:left;margin-top:6px}
+.pass{width:100%;will-change:transform;touch-action:pan-y;background:#fff;color:#17324d;border-radius:22px;overflow:hidden;position:relative;box-shadow:0 30px 60px -18px rgba(0,30,80,.55);text-align:left;margin-top:6px}
 .pass-top{background:linear-gradient(135deg,#0d5eaf,#1fa3c9);color:#fff;padding:16px 18px}
 .pass-top small{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;opacity:.85}
 .route{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
@@ -137,8 +137,8 @@ h2{font-size:clamp(26px,7.4vw,36px)}
 .pass-grid small{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:#5d7590;font-weight:800}
 .pass-grid strong{font-size:.96rem;color:#0a3d73}
 .barcode{height:34px;margin:4px 18px 16px;background:repeating-linear-gradient(90deg,#17324d 0 2px,transparent 2px 4px,#17324d 4px 7px,transparent 7px 9px,#17324d 9px 10px,transparent 10px 13px);opacity:.85}
-.shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 47%,rgba(160,220,255,.4) 53%,transparent 65%);background-size:260% 100%;animation:shine 3.4s ease-in-out infinite}
-@keyframes shine{0%{background-position:150% 0}60%,100%{background-position:-60% 0}}
+.shine{position:absolute;top:0;bottom:0;left:0;width:55%;pointer-events:none;background:linear-gradient(110deg,transparent 15%,rgba(255,255,255,.55) 47%,rgba(160,220,255,.4) 53%,transparent 85%);transform:translate3d(-120%,0,0);will-change:transform;animation:shine 3.4s ease-in-out infinite}
+@keyframes shine{0%{transform:translate3d(-120%,0,0)}60%,100%{transform:translate3d(260%,0,0)}}
 .fin .panel{gap:10px;text-align:center;margin-top:6px}
 .msg{line-height:1.5}
 .love{font-family:'Fraunces',serif;font-size:1.55rem;font-weight:800;color:#ffd98a}
@@ -778,10 +778,15 @@ function planeBy(){return new Promise(res=>{
     .add(()=>{buzz([100,50,200,50,100]);gsap.fromTo(['#world','#stage'],{x:0,y:0},{x:'random(-7,7)',y:'random(-7,7)',duration:.05,repeat:15,yoyo:true,repeatRefresh:true,clearProps:'x,y'})},1.5);
 })}
 function tilt(el){
-  gsap.set(el,{transformPerspective:900});
-  const rx=gsap.quickTo(el,'rotationX',{duration:.6}), ry=gsap.quickTo(el,'rotationY',{duration:.6});
-  addEventListener('pointermove',e=>{ry((e.clientX/W()-.5)*18);rx(-(e.clientY/H()-.5)*14)});
-  addEventListener('deviceorientation',e=>{if(e.gamma==null)return;ry(Math.max(-18,Math.min(18,e.gamma*.6)));rx(Math.max(-14,Math.min(14,(e.beta-45)*.4)))});
+  // oscillazione 3D autonoma + trascinamento orizzontale (lo scroll verticale resta libero)
+  gsap.set(el,{transformPerspective:900,force3D:true});
+  const idle=gsap.timeline({repeat:-1,yoyo:true,defaults:{ease:'sine.inOut'}})
+    .fromTo(el,{rotationY:-9,rotationX:4},{rotationY:9,rotationX:-4,duration:3.2});
+  let drag=null;
+  el.addEventListener('pointerdown',e=>{drag={x:e.clientX,ry:gsap.getProperty(el,'rotationY')};idle.pause();gsap.killTweensOf(el,'rotationX,rotationY')});
+  el.addEventListener('pointermove',e=>{if(!drag)return;gsap.set(el,{rotationY:Math.max(-28,Math.min(28,drag.ry+(e.clientX-drag.x)*.25))})});
+  const end=()=>{if(!drag)return;drag=null;gsap.to(el,{rotationY:-9,rotationX:4,duration:.9,ease:'elastic.out(1,.5)',onComplete:()=>idle.restart()})};
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,end));
 }
 async function finale(){
   $('#hud').classList.remove('on'); gsap.to('#hud',{opacity:0,duration:.4});
