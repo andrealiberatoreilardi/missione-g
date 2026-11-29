@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut">
+<title>Missione Segreta · Gianfranca</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blu:#0d5eaf; --blu-scuro:#0a3d73; --mare:#1fa3c9; --sabbia:#fdf6e9;
+    --bianco:#ffffff; --oro:#f4b63f; --rosso:#e2574c; --verde:#2e9e6a;
+    --testo:#17324d; --soft:#5d7590;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:Nunito,system-ui,sans-serif;color:var(--testo);
+    background:linear-gradient(180deg,#bfe6f5 0%,#e9f7fc 45%,var(--sabbia) 100%);
+    min-height:100dvh;display:flex;justify-content:center;align-items:flex-start;
+    padding:24px 16px 40px;overflow-x:hidden;
+  }
+  .onde{position:fixed;left:0;right:0;bottom:0;height:90px;pointer-events:none;z-index:0;opacity:.55}
+  main{position:relative;z-index:1;width:100%;max-width:440px}
+  .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-weight:800;color:var(--blu-scuro);font-size:.85rem;letter-spacing:.08em;text-transform:uppercase}
+  .barra{height:8px;background:rgba(13,94,175,.15);border-radius:99px;overflow:hidden;margin-bottom:18px}
+  .barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mare),var(--blu));border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+  .card{
+    background:var(--bianco);border-radius:24px;padding:28px 22px 24px;
+    box-shadow:0 18px 40px -18px rgba(10,61,115,.35),0 2px 0 rgba(10,61,115,.05);
+    animation:entra .5s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes entra{from{opacity:0;transform:translateY(18px) scale(.98)}to{opacity:1;transform:none}}
+  .emoji{font-size:3rem;line-height:1;margin-bottom:12px}
+  h1,h2{font-family:Fraunces,Georgia,serif;color:var(--blu-scuro);line-height:1.15}
+  h1{font-size:2rem;margin-bottom:12px}
+  h2{font-size:1.45rem;margin-bottom:10px}
+  p{line-height:1.55;margin-bottom:12px}
+  .small{font-size:.9rem;color:var(--soft)}
+  .opzioni{display:grid;gap:10px;margin-top:16px}
+  button{font:inherit;cursor:pointer;border:none;-webkit-tap-highlight-color:transparent}
+  .opz{
+    text-align:left;padding:14px 16px;border-radius:14px;background:#f1f7fc;color:var(--testo);
+    border:2px solid transparent;font-weight:600;transition:transform .12s,background .2s,border-color .2s;
+  }
+  .opz:active{transform:scale(.98)}
+  .opz.giusta{background:#e3f6ec;border-color:var(--verde)}
+  .opz.sbagliata{background:#fdeceb;border-color:var(--rosso);animation:trema .35s}
+  @keyframes trema{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+  .cta{
+    display:block;width:100%;margin-top:18px;padding:16px;border-radius:16px;
+    background:var(--blu);color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:.02em;
+    box-shadow:0 8px 0 var(--blu-scuro);transition:transform .1s,box-shadow .1s;
+  }
+  .cta:active{transform:translateY(4px);box-shadow:0 4px 0 var(--blu-scuro)}
+  .feedback{margin-top:14px;padding:12px 14px;border-radius:12px;font-weight:600;display:none}
+  .feedback.ok{display:block;background:#e3f6ec;color:#1d6b47}
+  .feedback.ko{display:block;background:#fdeceb;color:#a3332a}
+  .indizio{
+    margin-top:16px;padding:16px;border-radius:16px;border:2px dashed var(--oro);background:#fff9ec;
+    display:none;animation:entra .5s;
+  }
+  .indizio b{display:block;font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:#a87412;margin-bottom:4px}
+  .taccuino{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px}
+  .taccuino span{font-size:.78rem;background:#eef5fb;color:var(--blu-scuro);padding:6px 10px;border-radius:99px;font-weight:700}
+  input{
+    width:100%;margin-top:14px;padding:14px 16px;border-radius:14px;border:2px solid #cfe0ef;
+    font:inherit;font-size:1.1rem;font-weight:700;color:var(--blu-scuro);text-transform:uppercase;letter-spacing:.08em;outline:none
+  }
+  input:focus{border-color:var(--blu)}
+  .link{background:none;color:var(--soft);text-decoration:underline;margin-top:12px;font-size:.9rem;display:block;width:100%}
+  /* carta d'imbarco */
+  .pass{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 18px 40px -18px rgba(10,61,115,.45);animation:entra .7s}
+  .pass-top{background:linear-gradient(135deg,var(--blu),var(--mare));color:#fff;padding:22px}
+  .pass-top small{opacity:.8;letter-spacing:.15em;text-transform:uppercase;font-size:.72rem;font-weight:800}
+  .rotta{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+  .rotta div{font-family:Fraunces,serif;font-size:2.2rem;font-weight:800}
+  .rotta span{font-size:.75rem;display:block;font-family:Nunito;font-weight:600;opacity:.85}
+  .aereo{font-size:1.6rem;animation:vola 2.5s ease-in-out infinite}
+  @keyframes vola{50%{transform:translateY(-6px) rotate(-6deg)}}
+  .pass-body{padding:20px 22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .pass-body small{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);font-weight:800}
+  .pass-body strong{font-size:1.05rem;color:var(--blu-scuro)}
+  .strappo{border-top:2px dashed #d6e3ef;margin:0 18px;position:relative}
+  .pass-foot{padding:18px 22px 24px}
+  .grande{font-family:Fraunces,serif;font-size:3rem;color:var(--blu);text-align:center;letter-spacing:.04em;margin:8px 0 2px;font-weight:800}
+  canvas#coriandoli{position:fixed;inset:0;pointer-events:none;z-index:5}
+</style>
+</head>
+<body>
+<svg class="onde" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#1fa3c9" d="M0 40c120 20 240 30 360 15S600 0 720 15s240 40 360 30 240-35 360-25v70H0z"/>
+  <path fill="#0d5eaf" opacity=".6" d="M0 60c140-15 280-20 420 0s280 25 420 5 280-30 420-10 140 15 180 10v25H0z"/>
+</svg>
+<canvas id="coriandoli"></canvas>
+<main>
+  <div class="top"><span id="tappa">Missione segreta</span><span>🇬🇷?</span></div>
+  <div class="barra"><i id="progresso"></i></div>
+  <div id="schermo"></div>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const schermo = $('#schermo');
+const indizi = [];
+
+const domande = [
+  {
+    emoji:'🥙',
+    titolo:'Domanda 1 · Questione di priorità',
+    testo:'Siamo in vacanza, sono le 23:40, hai fame. Cosa si ordina?',
+    opzioni:[
+      ['Un\'insalata leggera, che domani c\'è il mare', 'Gianfranca, chi sei? Ridammi Valeria. Riprova.'],
+      ['Pita gyros con le patatine DENTRO la pita', null],
+      ['Niente, si va a dormire', 'Bugia. Non ci crede nessuno. Riprova.'],
+      ['Un tramezzino dell\'autogrill', 'Ti voglio bene, ma no. Riprova.']
+    ],
+    ok:'Esatto! Le patatine nella pita sono uno stile di vita.',
+    indizio:'Per mangiare la pita come si deve, si torna dove si fa meglio: in GRECIA 🇬🇷'
+  },
+  {
+    emoji:'🧚‍♀️',
+    titolo:'Domanda 2 · Momento amarcord',
+    testo:'L\'ultima volta che siamo stati in Grecia è nata una leggenda. Completa il nome: <b>Fata ...</b>',
+    opzioni:[
+      ['Fata Turchina', 'Quella è di Pinocchio, non nostra. Riprova.'],
+      ['Fata Smemorina', 'Bibidi bobidi... no. Riprova.'],
+      ['Fata Lina', null],
+      ['Fata Morgana', 'Quello è un miraggio. Come la tua dieta in vacanza. Riprova.']
+    ],
+    ok:'Fata Lina! Una leggenda non si dimentica.',
+    indizio:'Stavolta niente terraferma: la destinazione è un\'ISOLA 🏝️'
+  },
+  {
+    emoji:'🍢',
+    titolo:'Domanda 3 · Matematica greca',
+    testo:'Abbiamo 4 giorni. Quanti souvlaki ci mangiamo?',
+    opzioni:[
+      ['Uno al giorno, siamo persone equilibrate', 'Equilibrate? Noi? Riprova.'],
+      ['Due al giorno, pranzo e cena', 'Ci sei quasi, ma pensa più in grande.'],
+      ['Tutti quelli che ci stanno, più uno', null],
+      ['Zero, solo pesce', 'Il pesce lo mangiamo, ma il souvlaki non si tocca. Riprova.']
+    ],
+    ok:'Risposta da vera intenditrice.',
+    indizio:'4 giorni: si parte il 1° LUGLIO e si torna il 4 LUGLIO ☀️'
+  },
+  {
+    emoji:'🌊',
+    titolo:'Domanda 4 · Geografia, ma con il costume',
+    testo:'Su quale mare si affaccia la nostra isola? Aiutino: è quello che bagna le coste orientali della Grecia.',
+    opzioni:[
+      ['Mar Ionio', 'Quello è a ovest, dalla parte di Corfù. Riprova.'],
+      ['Mar Egeo', null],
+      ['Mar Tirreno', 'Quello è il mare di casa! Più lontano. Riprova.'],
+      ['Mar Morto', 'Lì si galleggia, ma niente souvlaki. Riprova.']
+    ],
+    ok:'Egeo! Acqua turchese in arrivo.',
+    indizio:'L\'isola fa parte delle SPORADI SETTENTRIONALI, ed è piena di pini fino alla spiaggia 🌲'
+  },
+  {
+    emoji:'💃',
+    titolo:'Domanda 5 · Indizio cinematografico',
+    testo:'Su quest\'isola e su quella accanto hanno girato un film musicale famosissimo. Quale?',
+    opzioni:[
+      ['Titanic', 'Speriamo di no, andiamo in aereo. Riprova.'],
+      ['Mamma Mia!', null],
+      ['Il mio grosso grasso matrimonio greco', 'Bello ma no, è girato in Canada! Riprova.'],
+      ['Troy', 'Brad Pitt era a Malta e in Messico. Riprova.']
+    ],
+    ok:'Here we go again! 🎶',
+    indizio:'Ultimo indizio: l\'aeroporto è così vicino alla spiaggia che gli aerei atterrano sopra le teste dei bagnanti ✈️'
+  },
+  {
+    emoji:'❤️',
+    titolo:'Domanda 6 · L\'ultima, giuro',
+    testo:'Con chi ci vai?',
+    opzioni:[
+      ['Con le amiche', 'Mmm... ritenta.'],
+      ['Da sola', 'Neanche per sogno. Ritenta.'],
+      ['Con un souvlaki gigante', 'Quasi. Il souvlaki però non ti paga il volo.'],
+      ['Con me (Andrea)', null]
+    ],
+    ok:'Ovviamente. Non ti libererai mai di me 😘',
+    indizio:'Hai tutti gli indizi. Ora tocca a te indovinare…'
+  }
+];
+
+const totale = domande.length + 2;
+function progresso(n, label){
+  scrollTo({top:0,behavior:'instant'});
+  $('#progresso').style.width = (n/totale*100)+'%';
+  $('#tappa').textContent = label;
+}
+
+function taccuino(){
+  if(!indizi.length) return '';
+  return '<div class="taccuino">' + indizi.map((t,i)=>'<span>🔎 Indizio '+(i+1)+'</span>').join('') + '</div>';
+}
+
+function benvenuto(){
+  progresso(0,'Missione segreta');
+  schermo.innerHTML = `
+    <div class="card">
+      <div class="emoji">🕵️‍♀️</div>
+      <h1>Ciao Gianfranca.</h1>
+      <p>Anzi, <b>Valeria</b>. Ma oggi sei in missione, quindi ti serve un nome in codice.</p>
+      <p>Ti ho regalato un viaggio, ma la destinazione è <b>top secret</b>. Rispondi alle domande: ogni risposta giusta ti dà un indizio.</p>
+      <p class="small">Regole: niente Google, niente sbirciatine, niente lamentele. Le risposte sbagliate non hanno penalità, solo un po' di presa in giro.</p>
+      <button class="cta" id="via">Accetto la missione ✈️</button>
+    </div>`;
+  $('#via').onclick = () => domanda(0);
+}
+
+function domanda(i){
+  const d = domande[i];
+  progresso(i+1, 'Tappa '+(i+1)+' di '+domande.length);
+  schermo.innerHTML = `
+    <div class="card">
+      <div class="emoji">${d.emoji}</div>
+      <p class="small"><b>${d.titolo}</b></p>
+      <h2>${d.testo}</h2>
+      <div class="opzioni">
+        ${d.opzioni.map((o,k)=>`<button class="opz" data-k="${k}">${o[0]}</button>`).join('')}
+      </div>
+      <div class="feedback" id="fb"></div>
+      <div class="indizio" id="ind"><b>Indizio sbloccato</b>${d.indizio}</div>
+      <button class="cta" id="avanti" style="display:none">${i < domande.length-1 ? 'Prossima domanda →' : 'Indovina la destinazione →'}</button>
+      ${taccuino()}
+    </div>`;
+  let fatto = false;
+  schermo.querySelectorAll('.opz').forEach(b=>{
+    b.onclick = () => {
+      if(fatto) return;
+      const [_, errore] = d.opzioni[b.dataset.k];
+      const fb = $('#fb');
+      if(errore){
+        b.classList.remove('sbagliata'); void b.offsetWidth; b.classList.add('sbagliata');
+        fb.className = 'feedback ko'; fb.textContent = errore;
+        if(navigator.vibrate) navigator.vibrate(80);
+      } else {
+        fatto = true;
+        b.classList.add('giusta');
+        fb.className = 'feedback ok'; fb.textContent = d.ok;
+        $('#ind').style.display = 'block';
+        $('#avanti').style.display = 'block';
+        indizi.push(d.indizio);
+        mini();
+        setTimeout(()=>$('#avanti').scrollIntoView({behavior:'smooth',block:'end'}),250);
+      }
+    };
+  });
+  $('#avanti').onclick = () => i < domande.length-1 ? domanda(i+1) : indovina();
+}
+
+function indovina(){
+  progresso(domande.length+1, 'Il momento della verità');
+  schermo.innerHTML = `
+    <div class="card">
+      <div class="emoji">🤔</div>
+      <h2>Allora, detective… dove andiamo?</h2>
+      <p class="small">Ripassa gli indizi:</p>
+      <ul style="padding-left:18px;line-height:1.5;font-size:.92rem">
+        ${indizi.map(t=>'<li style="margin-bottom:6px">'+t+'</li>').join('')}
+      </ul>
+      <input id="risposta" placeholder="Nome dell'isola…" autocomplete="off" autocorrect="off" spellcheck="false" autocapitalize="characters" enterkeyhint="go">
+      <div class="feedback" id="fb"></div>
+      <button class="cta" id="prova">Conferma 🔐</button>
+      <button class="link" id="arrendo">Mi arrendo, dimmelo e basta 🏳️</button>
+    </div>`;
+  let tentativi = 0;
+  const prova = () => {
+    const v = $('#risposta').value.trim().toLowerCase().replace(/[^a-z]/g,'');
+    if(['skiathos','skiatos','sciathos','sciatos','skiathus'].includes(v)) return rivela(true);
+    tentativi++;
+    const fb = $('#fb'); fb.className = 'feedback ko';
+    const frasi = [
+      'Nope! Rileggi gli indizi: Sporadi, pini, aerei sulla spiaggia…',
+      'Ancora no. Inizia con la S e finisce con -THOS 😏',
+      'S _ I A T H O S. Più di così non posso aiutarti, Gianfranca.'
+    ];
+    fb.textContent = frasi[Math.min(tentativi-1, frasi.length-1)];
+  };
+  $('#prova').onclick = prova;
+  $('#risposta').onkeydown = e => { if(e.key==='Enter') prova(); };
+  $('#arrendo').onclick = () => rivela(false);
+}
+
+function rivela(indovinato){
+  progresso(totale, 'Missione compiuta');
+  schermo.innerHTML = `
+    <div class="pass">
+      <div class="pass-top">
+        <small>Carta d'imbarco · Classe Amore</small>
+        <div class="rotta">
+          <div>ITA<span>Casa</span></div>
+          <div class="aereo">✈️</div>
+          <div style="text-align:right">JSI<span>Skiathos</span></div>
+        </div>
+      </div>
+      <div class="pass-body">
+        <div><small>Passeggera</small><strong>Valeria<br>“Gianfranca”</strong></div>
+        <div><small>Accompagnatore</small><strong>Andrea</strong></div>
+        <div><small>Partenza</small><strong>1 luglio</strong></div>
+        <div><small>Ritorno</small><strong>4 luglio</strong></div>
+        <div><small>Bagaglio</small><strong>Costume + fame</strong></div>
+        <div><small>Posto</small><strong>Accanto a me</strong></div>
+      </div>
+      <div class="strappo"></div>
+      <div class="pass-foot">
+        <p class="small" style="text-align:center;margin:0">${indovinato ? 'Indovinato! Sei una detective nata 🕵️‍♀️' : 'Ti sei arresa, ma ti perdono 😌'}</p>
+        <div class="grande">SKIATHOS</div>
+        <p style="text-align:center;margin-top:10px">Mare turchese, pini fino alla spiaggia, aerei che ti sfiorano la testa e un numero di <b>pita, patatine e souvlaki</b> che non è ancora stato calcolato.</p>
+        <p style="text-align:center">Fata Lina sarebbe fiera di noi. 🧚‍♀️</p>
+        <p style="text-align:center;font-family:Fraunces,serif;font-size:1.25rem;color:var(--blu-scuro);margin-top:16px">Ti amo. Prepara la valigia 💙</p>
+        <button class="cta" id="ancora">Rifallo da capo 🔁</button>
+      </div>
+    </div>`;
+  $('#ancora').onclick = () => { indizi.length = 0; benvenuto(); };
+  festa();
+}
+
+/* coriandoli */
+const cv = $('#coriandoli'), cx = cv.getContext('2d');
+let pezzi = [], anim = null;
+function size(){ cv.width = innerWidth*devicePixelRatio; cv.height = innerHeight*devicePixelRatio; }
+addEventListener('resize', size); size();
+function lancia(n){
+  const col = ['#0d5eaf','#1fa3c9','#ffffff','#f4b63f','#e2574c'];
+  for(let i=0;i<n;i++) pezzi.push({
+    x:Math.random()*cv.width, y:-20*devicePixelRatio - Math.random()*cv.height*.5,
+    w:(6+Math.random()*6)*devicePixelRatio, h:(8+Math.random()*8)*devicePixelRatio,
+    vy:(2+Math.random()*3)*devicePixelRatio, vx:(Math.random()-.5)*2*devicePixelRatio,
+    r:Math.random()*6, vr:(Math.random()-.5)*.2, c:col[i%col.length]
+  });
+  if(!anim) loop();
+}
+function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  pezzi.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy; p.r+=p.vr;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.r);
+    cx.fillStyle=p.c; cx.strokeStyle='rgba(10,61,115,.15)';
+    cx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cx.strokeRect(-p.w/2,-p.h/2,p.w,p.h);
+    cx.restore();
+  });
+  pezzi = pezzi.filter(p=>p.y < cv.height+40);
+  anim = pezzi.length ? requestAnimationFrame(loop) : (cx.clearRect(0,0,cv.width,cv.height), null);
+}
+function mini(){ lancia(40); }
+function festa(){ lancia(220); setTimeout(()=>lancia(160), 900); setTimeout(()=>lancia(120), 1900); if(navigator.vibrate) navigator.vibrate([100,60,100,60,200]); }
+
+benvenuto();
+</script>
+</body>
+</html>
