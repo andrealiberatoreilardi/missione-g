@@ -102,12 +102,6 @@ h2{font-size:clamp(26px,7.4vw,36px)}
   background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.95) 0 5%,rgba(255,255,255,.25) 11%,rgba(140,215,255,.16) 55%,rgba(255,255,255,.38) 100%);
   box-shadow:inset -8px -10px 24px rgba(255,255,255,.18),0 10px 30px rgba(0,30,80,.25)}
 
-/* vinili */
-.recs{display:flex;flex-direction:column;gap:10px}
-.rec{display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-weight:800;font-size:.98rem;text-align:left}
-.vinyl{width:44px;height:44px;border-radius:50%;flex:none;animation:spin 2.2s linear infinite;box-shadow:0 4px 12px rgba(0,0,0,.4);
-  background:conic-gradient(from 0deg,transparent 0 18%,rgba(255,255,255,.22) 24%,transparent 30% 68%,rgba(255,255,255,.14) 74%,transparent 80%),
-  radial-gradient(circle,var(--c) 0 19%,#111 20% 22%,#262626 23%,#111 40%,#2c2c2c 41%,#111 60%,#2c2c2c 61%,#0b0b0b 100%)}
 .tapper img{width:78px;height:78px;object-fit:contain;pointer-events:none;transform:rotate(-8deg)}
 @keyframes spin{to{transform:rotate(360deg)}}
 
@@ -166,18 +160,11 @@ img.flyer{width:56px;height:56px;object-fit:contain}
 .bigwave{position:fixed;left:0;top:0;width:100%;height:130vh;z-index:45;pointer-events:none}
 .bigwave svg{display:block;width:100%;height:80px}
 .bigwave .body{height:calc(100% - 80px);background:linear-gradient(180deg,#7fe0ff,#1fa3c9 40%,#0a6fb0)}
-#disco{position:fixed;inset:0;z-index:45;pointer-events:none;background:rgba(14,0,34,.6);overflow:hidden;display:grid;place-items:center}
-.beam{position:absolute;top:-10%;width:60vw;height:130vh;clip-path:polygon(46% 0,54% 0,100% 100%,0 100%);mix-blend-mode:screen;opacity:.55}
-.b1{left:-10vw;background:linear-gradient(180deg,#ff7aa2,transparent 80%)}
-.b2{left:20vw;background:linear-gradient(180deg,#7fe0ff,transparent 80%)}
-.b3{left:50vw;background:linear-gradient(180deg,#ffd98a,transparent 80%)}
-.ball{position:absolute;top:0;left:50%;width:90px;margin-left:-45px;display:flex;flex-direction:column;align-items:center}
-.ball i{width:2px;height:14vh;background:rgba(255,255,255,.6)}
-.ball img{width:100px;display:block}
-.disco-t{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(36px,11vw,56px);text-align:center;text-shadow:0 0 30px #ff7aa2,0 0 60px #7fe0ff;padding:0 16px;margin-top:12vh}
-.wd{display:inline-block;white-space:nowrap}
-.wd span{display:inline-block}
-.note{font-size:48px;margin-top:10px}
+.plates{position:relative;height:250px}
+.plate{position:absolute;width:110px;height:110px;border:none;background:none;padding:0;touch-action:manipulation}
+.plate img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 16px rgba(0,0,0,.35));pointer-events:none}
+.pshard{position:fixed;top:0;left:0;z-index:52;pointer-events:none;background:url(img/plate.webp) no-repeat;background-size:100% 100%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.opa{position:fixed;top:0;left:0;z-index:53;pointer-events:none;font-family:'Fraunces',serif;font-weight:800;font-size:44px;color:#ffd98a;text-shadow:0 4px 0 #0a3d73,0 10px 30px rgba(0,0,0,.4)}
 .flight{position:fixed;top:0;left:0;z-index:30;display:flex;align-items:center;pointer-events:none}
 .banner{background:#fff;color:#0a3d73;font-family:'Fraunces',serif;font-weight:800;font-size:22px;padding:9px 18px;border-radius:4px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,30,80,.3);animation:flutter .35s ease-in-out infinite;transform-origin:right center}
 @keyframes flutter{0%,100%{transform:skewY(-2deg) scaleY(1)}50%{transform:skewY(2deg) scaleY(.92)}}
@@ -217,7 +204,7 @@ const seg=(window.Intl&&Intl.Segmenter)?new Intl.Segmenter('it',{granularity:'gr
 const graphemes=s=>seg?[...seg.segment(s)].map(x=>x.segment):Array.from(s);
 let dpr=Math.min(devicePixelRatio||1,2);
 const IMG={}, src=n=>'img/'+n+'.webp';
-['food-pizza','food-burger','food-sushi','seal','seal-broken','pita-open','pita-wrap','ing-gyros','ing-patatine','ing-pomodoro','ing-cipolla','ing-tzatziki','ing-insalata','fairy','souvlaki','plane','discoball','icon-grecia','icon-isola','icon-calendario','icon-pino','icon-lente','icon-aereo','icon-cuore']
+['food-pizza','food-burger','food-sushi','seal','seal-broken','pita-open','pita-wrap','ing-gyros','ing-patatine','ing-pomodoro','ing-cipolla','ing-tzatziki','ing-insalata','fairy','souvlaki','plane','plate','icon-grecia','icon-isola','icon-calendario','icon-pino','icon-lente','icon-aereo','icon-cuore']
   .forEach(n=>{const i=new Image();i.src=src(n);IMG[n]=i});
 function imgEl(n,cls){const i=document.createElement('img');i.src=src(n);i.alt='';i.draggable=false;if(cls)i.className=cls;return i}
 
@@ -635,39 +622,74 @@ function chEgeo(){return new Promise(async res=>{
   });
 })}
 
-/* ===================== CAP 5 · MAMMA MIA ===================== */
-function disco(){return new Promise(async res=>{
-  const d=document.createElement('div'); d.id='disco';
-  d.innerHTML='<div class="beam b1"></div><div class="beam b2"></div><div class="beam b3"></div><div class="ball"><i></i><img src="img/discoball.webp" alt=""></div><div class="disco-t">'+
-    'Here we go again!'.split(' ').map(w=>'<span class="wd">'+[...w].map(c=>'<span>'+c+'</span>').join('')+'</span>').join(' ')+'<div class="note">🎶</div></div>';
-  document.body.appendChild(d); buzz([60,60,60,60,60,60,200]);
-  gsap.fromTo(d,{opacity:0},{opacity:1,duration:.3});
-  const ball=$('.ball',d);
-  gsap.from(ball,{y:-300,duration:1,ease:'bounce.out'});
-  gsap.to($('.ball img',d),{scaleX:-1,duration:.5,repeat:-1,yoyo:true,ease:'sine.inOut'});
-  gsap.to(ball,{rotation:8,transformOrigin:'50% 0',yoyo:true,repeat:-1,duration:.6,ease:'sine.inOut'});
-  d.querySelectorAll('.beam').forEach((b,i)=>gsap.fromTo(b,{rotation:i%2?25:-25},{rotation:i%2?-25:25,yoyo:true,repeat:-1,duration:.8+i*.2,ease:'sine.inOut',transformOrigin:'50% 0'}));
-  const letters=d.querySelectorAll('.wd span');
-  gsap.from(letters,{y:80,opacity:0,stagger:.04,duration:.6,ease:'back.out(3)'});
-  gsap.to(letters,{y:-14,stagger:{each:.05,repeat:-1,yoyo:true},duration:.3,delay:.9,ease:'sine.inOut'});
-  gsap.fromTo($('.note',d),{scale:.6},{scale:1.2,yoyo:true,repeat:-1,duration:.3});
-  const iv=setInterval(()=>burst(rand(0,W()),rand(0,H()*.55),{n:18,types:['star','dot'],speed:6,g:.05}),240);
-  await wait(3300); clearInterval(iv);
-  gsap.to(d,{opacity:0,duration:.5,onComplete:()=>{gsap.killTweensOf(d.querySelectorAll('*'));d.remove();res()}});
-})}
-function chMamma(){return new Promise(async res=>{
-  const O=[['Titanic','Speriamo di no: andiamo in aereo 🚢❌','#7fb8ff'],['Mamma Mia!',null,'#ff7aa2'],['Il mio grosso grasso matrimonio greco','Bello, ma l\'hanno girato in Canada 🇨🇦','#ffd98a'],['Troy','Brad Pitt era a Malta e in Messico, mi spiace 🏛️','#9be7b0']];
-  const s=scene(`<div class="panel">
-    <p class="kicker">Capitolo 5 · Indizio da cinema</p>
-    <h2 class="split">Qui hanno girato un musical famosissimo. Quale?</h2>
-    <div class="in recs">${shuffle([0,1,2,3]).map(i=>`<button class="rec" data-i="${i}"><span class="vinyl" style="--c:${O[i][2]}"></span><span>${O[i][0]}</span></button>`).join('')}</div>
-  </div>`);
-  await show(s); let done=false;
-  s.querySelectorAll('.rec').forEach(b=>b.onclick=async()=>{
-    if(done)return; const o=O[b.dataset.i];
-    if(o[1]){$('.vinyl',b).style.animationPlayState='paused';gsap.fromTo(b,{x:-12},{x:0,duration:.6,ease:'elastic.out(1,.3)'});b.style.opacity=.45;buzz(60);toast(o[1]);return}
-    done=true; gsap.to(b,{scale:1.06,duration:.3,yoyo:true,repeat:1}); await disco(); res();
+/* ===================== CAP 5 · ZIA TECLA + OPA! ===================== */
+function shatter(el){
+  const r=el.getBoundingClientRect(), n=7, base=rand(0,Math.PI*2), cuts=[];
+  for(let i=0;i<n;i++)cuts.push(base+(i+rand(-.25,.25))*Math.PI*2/n);
+  cuts.forEach((a0,i)=>{
+    const a1=cuts[(i+1)%n]+(i===n-1?Math.PI*2:0), am=(a0+a1)/2;
+    const pt=a=>(50+75*Math.cos(a)).toFixed(1)+'% '+(50+75*Math.sin(a)).toFixed(1)+'%';
+    const jag=(50+rand(8,22)*Math.cos(am)).toFixed(1)+'% '+(50+rand(8,22)*Math.sin(am)).toFixed(1)+'%';
+    const d=document.createElement('div'); d.className='pshard';
+    d.style.clipPath='polygon(50% 50%,'+pt(a0)+','+pt(am)+','+pt(a1)+','+jag+')';
+    document.body.appendChild(d); gsap.set(d,{x:r.left,y:r.top,width:r.width,height:r.height});
+    const v=rand(70,150);
+    gsap.timeline({onComplete:()=>d.remove()})
+      .to(d,{x:'+='+Math.cos(am)*v,y:'+='+(Math.sin(am)*v-60),rotation:rand(-200,200),duration:.45,ease:'power2.out'})
+      .to(d,{y:'+='+(H()*.7),opacity:0,duration:.9,ease:'power2.in'},'-=.05');
   });
+  burst(r.left+r.width/2,r.top+r.height/2,{n:26,types:['dot','rect'],colors:['#ffffff','#0d5eaf','#dfe9f3'],speed:9,g:.35,min:3,max:7});
+  const o=document.createElement('div'); o.className='opa'; o.textContent=pick(['OPA!','OPA!','Ωπα!']); document.body.appendChild(o);
+  gsap.set(o,{x:r.left+r.width/2,y:r.top+r.height/2,xPercent:-50,yPercent:-50});
+  gsap.timeline({onComplete:()=>o.remove()}).from(o,{scale:0,rotation:rand(-25,25),duration:.4,ease:'back.out(3)'}).to(o,{y:'-=60',opacity:0,duration:.6,delay:.25});
+}
+function chTecla(){return new Promise(async res=>{
+  const O=[['La zia greca 🇬🇷','Ecco! È esattamente l\'errore che faccio sempre io 🤦‍♂️ Riprova.'],
+    ['Una dea dell\'Olimpo ⚡','Divina sì, ma non abita sull\'Olimpo. Riprova.'],
+    ['Una marca di yogurt greco 🥣','Ti prego, non dirglielo 😂'],
+    ['La zia che NON è quella greca',null]];
+  const s=scene(`<div class="panel">
+    <p class="kicker">Capitolo 5 · Questioni di famiglia</p>
+    <h2 class="split">Domanda trabocchetto: chi è zia Tecla?</h2>
+    <p class="in sub">Attenzione: su questa anche io ho qualche difficoltà.</p>
+    <div class="in opts">${shuffle([0,1,2,3]).map(i=>`<button class="opt" data-i="${i}">${O[i][0]}</button>`).join('')}</div>
+    <div class="plates" hidden></div>
+  </div>`);
+  await show(s);
+  await new Promise(ok=>s.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(s.dataset.ok)return; const o=O[b.dataset.i];
+    if(o[1]){gsap.fromTo(b,{x:-12},{x:0,duration:.6,ease:'elastic.out(1,.3)'});b.style.opacity=.45;buzz(60);toast(o[1]);return}
+    s.dataset.ok=1; b.classList.add('yes'); buzz([30,30,60]);
+    const r=b.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2,{n:40,types:['star','dot'],speed:8,g:.1});
+    toast('Esatto. Lo so, lo so: le confondo sempre 😅',3000); setTimeout(ok,1500);
+  }));
+  /* per farmi perdonare: OPA! */
+  const sub=$('.sub',s), area=$('.plates',s), T=3; let broken=0;
+  await gsap.to([$('.opts',s),sub],{opacity:0,y:-20,duration:.35,ease:'power2.in'});
+  $('.opts',s).remove();
+  retitle($('h2',s),'Per farmi perdonare: rompi 3 piatti!');
+  sub.innerHTML='In Grecia si fa così. Tocca i piatti e grida <b>OPA!</b> <span class="cnt">0/3</span>';
+  gsap.to(sub,{opacity:1,y:0,duration:.5,delay:.3});
+  area.hidden=false;
+  const spots=[[3,6],[60,14],[31,128]];
+  for(let i=0;i<T;i++){
+    const b=document.createElement('button'); b.className='plate'; b.innerHTML='<img src="img/plate.webp" alt="Piatto">';
+    b.style.left=spots[i][0]+'%'; b.style.top=spots[i][1]+'px'; area.appendChild(b);
+    gsap.from(b,{y:-H()*.6,rotation:rand(-200,200),opacity:0,duration:.9,delay:.4+i*.15,ease:'back.out(1.4)'});
+    gsap.to(b,{rotation:'+='+rand(-25,25),y:'+=10',duration:rand(1.2,1.8),yoyo:true,repeat:-1,ease:'sine.inOut',delay:1.4});
+    b.addEventListener('pointerdown',e=>{
+      e.preventDefault(); if(b.dataset.x)return; b.dataset.x=1; gsap.killTweensOf(b);
+      shatter(b); b.style.visibility='hidden'; buzz([20,20,60]);
+      broken++; const c=$('.cnt',s); c.textContent=broken+'/'+T; gsap.fromTo(c,{scale:1.6},{scale:1,duration:.5,ease:'back.out(3)'});
+      gsap.fromTo(s.firstElementChild,{x:-6},{x:0,duration:.4,ease:'elastic.out(1,.3)'});
+      if(broken>=T)finish();
+    });
+  }
+  async function finish(){
+    await wait(500); flashIt(.35);
+    const r=area.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2,{n:90,speed:14});
+    toast('<b>OPA!</b> Perdonato? 🍽️💙',2600); await wait(2400); res();
+  }
 })}
 
 /* ===================== CAP 6 · CON CHI ===================== */
@@ -806,7 +828,7 @@ async function finale(){
 }
 
 /* ===================== regia ===================== */
-const CHAPTERS=[chPita,chFata,chSouvlaki,chEgeo,chMamma,chChi];
+const CHAPTERS=[chPita,chFata,chSouvlaki,chEgeo,chTecla,chChi];
 async function main(){
   resize(); requestAnimationFrame(drawStars);
   const j=location.hash.slice(1);                     // scorciatoie di test: #c1…#c6, #anagramma, #fine
