@@ -69,6 +69,15 @@ h2{font-size:clamp(26px,7.4vw,36px)}
 .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:9px 4px;color:#fff;font-weight:700;font-size:.82rem;display:flex;flex-direction:column;align-items:center;gap:3px}
 .chip img{width:38px;height:38px;object-fit:contain}
+.foods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.food{position:relative;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-weight:800;font-size:.95rem}
+.food img{width:96px;height:84px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35));pointer-events:none}
+.food.no{opacity:.45}
+.food .x{position:absolute;top:8px;right:8px;background:#e2574c;color:#fff;font-size:.62rem;letter-spacing:.12em;padding:4px 8px;border-radius:99px}
+.food.yes{background:rgba(255,255,255,.95);color:#0a3d73;box-shadow:0 0 40px rgba(255,217,138,.8)}
+.cnt{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:99px;background:#ffd98a;color:#0a3d73;font-weight:800}
+.build{display:flex;flex-direction:column;gap:12px}
+.build[hidden]{display:none}
 .chip.used{opacity:.3}
 
 /* gratta e vinci */
@@ -208,7 +217,7 @@ const seg=(window.Intl&&Intl.Segmenter)?new Intl.Segmenter('it',{granularity:'gr
 const graphemes=s=>seg?[...seg.segment(s)].map(x=>x.segment):Array.from(s);
 let dpr=Math.min(devicePixelRatio||1,2);
 const IMG={}, src=n=>'img/'+n+'.webp';
-['seal','seal-broken','pita-open','pita-wrap','ing-gyros','ing-patatine','ing-pomodoro','ing-cipolla','ing-tzatziki','ing-insalata','fairy','souvlaki','plane','discoball','icon-grecia','icon-isola','icon-calendario','icon-pino','icon-aereo','icon-cuore']
+['food-pizza','food-burger','food-sushi','seal','seal-broken','pita-open','pita-wrap','ing-gyros','ing-patatine','ing-pomodoro','ing-cipolla','ing-tzatziki','ing-insalata','fairy','souvlaki','plane','discoball','icon-grecia','icon-isola','icon-calendario','icon-pino','icon-lente','icon-aereo','icon-cuore']
   .forEach(n=>{const i=new Image();i.src=src(n);IMG[n]=i});
 function imgEl(n,cls){const i=document.createElement('img');i.src=src(n);i.alt='';i.draggable=false;if(cls)i.className=cls;return i}
 
@@ -344,10 +353,10 @@ function fly(from,to,name,reject){
 
 /* ===================== HUD & indizi ===================== */
 const CLUES=[
-  ['icon-grecia','Per la pita con le patatine dentro si torna dove la fanno meglio: in <b>GRECIA</b>.'],
+  ['icon-grecia','Per una pita fatta come si deve si torna dove la fanno meglio: in <b>GRECIA</b>.'],
   ['icon-isola','Fata Lina ha deciso: stavolta niente terraferma. La destinazione è un\'<b>ISOLA</b>.'],
   ['icon-calendario','Si parte il <b>1° luglio</b> e si torna il <b>4 luglio</b>. Quattro giorni di sole (e di souvlaki).'],
-  ['icon-pino','Siamo nelle <b>Sporadi settentrionali</b>, in pieno Egeo: pini che arrivano fino alla sabbia e più di 60 spiagge.'],
+  ['icon-lente','Un\'isola <b>minuscola</b> delle Sporadi: circa 50 km², più o meno come Ischia, e appena 6.000 abitanti. In compenso ha più di 60 spiagge.'],
   ['icon-aereo','L\'aeroporto è attaccato al mare: gli aerei atterrano <b>sopra la testa</b> di chi prende il sole.'],
   ['icon-cuore','Nessun indizio, solo una certezza: ci vai <b>con me</b>.']];
 const slotEls=[...document.querySelectorAll('.slot')];
@@ -421,33 +430,71 @@ function intro(){return new Promise(async res=>{
 })}
 
 /* ===================== CAP 1 · PITA ===================== */
+function retitle(h,text){
+  return gsap.to(h.querySelectorAll('.c'),{yPercent:-110,opacity:0,stagger:.008,duration:.3,ease:'power2.in'}).then(()=>{
+    h.textContent=text; gsap.from(split(h),{yPercent:115,opacity:0,rotate:10,duration:.75,ease:'expo.out',stagger:.016});
+  });
+}
 function chPita(){return new Promise(async res=>{
+  const FOODS=[['pizza','Pizza','La pizza la mangiamo tutto l\'anno. Siamo in vacanza, Gianfranca! 🍕'],
+    ['burger','Hamburger','Hamburger? Troppo americano. Pensa più a est 🧭'],
+    ['sushi','Sushi','Sushi a mezzanotte? Troppo raffinata per essere vera 🍣'],
+    ['pita','Pita gyros',null]];
   const ING=[['gyros','Gyros'],['patatine','Patatine'],['pomodoro','Pomodoro'],['cipolla','Cipolla'],['tzatziki','Tzatziki'],['insalata','Insalata']];
   const s=scene(`<div class="panel">
     <p class="kicker">Capitolo 1 · Questione di priorità</p>
-    <h2 class="split">Ore 23:40. Hai fame.</h2>
-    <p class="in sub">Componi la tua pita perfetta: tocca gli ingredienti.</p>
-    <div class="in pita-zone"><div class="filling"></div><img class="pita" src="img/pita-open.webp" alt=""></div>
-    <div class="in chips">${ING.map(i=>`<button class="chip" data-k="${i[0]}"><img src="img/ing-${i[0]}.webp" alt="">${i[1]}</button>`).join('')}</div>
+    <h2 class="split">Ore 23:40. Hai fame. Cosa ordini?</h2>
+    <p class="in sub">Scegli con il cuore (e con lo stomaco).</p>
+    <div class="in foods">${shuffle([0,1,2,3]).map(i=>`<button class="food" data-i="${i}"><img src="img/${i===3?'pita-wrap':'food-'+FOODS[i][0]}.webp" alt="">${FOODS[i][1]}</button>`).join('')}</div>
+    <div class="build" hidden>
+      <div class="pita-zone"><div class="filling"></div><img class="pita" src="img/pita-open.webp" alt=""></div>
+      <div class="chips">${ING.map(i=>`<button class="chip" data-k="${i[0]}"><img src="img/ing-${i[0]}.webp" alt="">${i[1]}</button>`).join('')}</div>
+    </div>
   </div>`);
   await show(s);
-  const pita=$('.pita',s), fill=$('.filling',s), got=new Set(); let finished=false;
-  const quips=['Buono… ma manca qualcosa di <b>fondamentale</b> 🤔','Ci siamo quasi. Cosa non manca MAI nella tua pita?'];
-  s.querySelectorAll('.chip').forEach(ch=>ch.onclick=async()=>{
-    const k=ch.dataset.k; if(finished||ch.classList.contains('used'))return;
-    ch.classList.add('used'); const emo='ing-'+k;
-    if(k==='insalata'){
-      fly(ch,pita,emo,true); await wait(560);
-      gsap.fromTo(pita,{rotation:-16},{rotation:0,duration:.9,ease:'elastic.out(1,.25)'}); buzz(80);
-      toast('Insalata?! Gianfranca, chi sei? Ridammi Valeria 😤'); return;
+
+  /* fase 1: scegli il cibo */
+  const foods=[...s.querySelectorAll('.food')];
+  gsap.from(foods,{scale:.4,opacity:0,rotation:()=>rand(-12,12),stagger:.08,delay:.5,duration:.8,ease:'back.out(2)'});
+  foods.forEach(f=>gsap.to($('img',f),{y:-6,rotation:rand(-4,4),duration:rand(1.2,1.8),yoyo:true,repeat:-1,ease:'sine.inOut',delay:rand(0,1)}));
+  await new Promise(chosen=>foods.forEach(f=>f.onclick=()=>{
+    const o=FOODS[f.dataset.i]; if(f.classList.contains('no')||s.dataset.chosen)return;
+    if(o[2]){
+      f.classList.add('no'); f.insertAdjacentHTML('beforeend','<span class="x">BOCCIATO</span>');
+      gsap.fromTo(f,{rotation:-6},{rotation:0,duration:.8,ease:'elastic.out(1,.25)'});
+      gsap.from($('.x',f),{scale:2.5,opacity:0,rotation:-25,duration:.5,ease:'back.out(3)'});
+      buzz(70); toast(o[2]); return;
     }
-    await fly(ch,pita,emo); got.add(k);
+    s.dataset.chosen=1; f.classList.add('yes'); buzz([30,30,60]);
+    const r=f.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2,{n:50,types:['star','dot'],speed:9,g:.1});
+    gsap.fromTo(f,{scale:1.15},{scale:1,duration:.8,ease:'elastic.out(1,.35)'});
+    gsap.to(foods.filter(x=>x!==f),{scale:.6,opacity:0,y:30,stagger:.06,duration:.4,ease:'back.in(2)',delay:.25});
+    toast('Pita gyros. Ovviamente. 💙');
+    setTimeout(chosen,1200);
+  }));
+
+  /* fase 2: componila */
+  const sub=$('.sub',s), build=$('.build',s);
+  await gsap.to([$('.foods',s),sub],{opacity:0,y:-20,duration:.35,ease:'power2.in'});
+  $('.foods',s).remove();
+  retitle($('h2',s),'Ottima scelta. Ora componila.');
+  sub.innerHTML='Scegli i tuoi <b>3 ingredienti</b> preferiti. <span class="cnt">0/3</span>';
+  build.hidden=false;
+  gsap.to(sub,{opacity:1,y:0,duration:.5,delay:.3});
+  gsap.from($('.pita',s),{scale:0,rotation:-90,duration:1,ease:'elastic.out(1,.45)',delay:.2});
+  gsap.from(s.querySelectorAll('.chip'),{y:30,opacity:0,scale:.7,stagger:.06,duration:.6,ease:'back.out(2)',delay:.35});
+
+  const pita=$('.pita',s), fill=$('.filling',s), got=new Set(); let finished=false, busy=false;
+  const N=3, cnt=$('.cnt',s);
+  s.querySelectorAll('.chip').forEach(ch=>ch.onclick=async()=>{
+    const k=ch.dataset.k; if(finished||busy||ch.classList.contains('used'))return;
+    busy=true; ch.classList.add('used'); const emo='ing-'+k;
+    await fly(ch,pita,emo); got.add(k); busy=false;
     const e=imgEl(emo); fill.appendChild(e);
     gsap.from(e,{scale:0,y:-20,duration:.5,ease:'back.out(3)'});
     gsap.fromTo(pita,{scaleY:.8,scaleX:1.14},{scaleY:1,scaleX:1,duration:.8,ease:'elastic.out(1,.35)'}); buzz(15);
-    if(got.has('gyros')&&got.has('patatine')){finished=true;win()}
-    else if(got.has('patatine'))toast('Patatine DENTRO, brava 👏 E la carne?');
-    else if(got.size>=2)toast(quips[Math.min(got.size-2,1)]);
+    cnt.textContent=got.size+'/'+N; gsap.fromTo(cnt,{scale:1.6},{scale:1,duration:.5,ease:'back.out(3)'});
+    if(got.size>=N){finished=true;s.querySelectorAll('.chip:not(.used)').forEach(c=>gsap.to(c,{opacity:.3,duration:.3}));win()}
   });
   async function win(){
     await wait(250);
@@ -455,9 +502,9 @@ function chPita(){return new Promise(async res=>{
       .to(fill,{scale:0,y:40,opacity:0,duration:.35,ease:'back.in(2)'})
       .to(pita,{rotation:360,scale:1.35,duration:.6,ease:'power3.inOut'})
       .add(()=>{pita.src='img/pita-wrap.webp';const r=pita.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
-        burst(x,y,{n:24,imgs:['ing-patatine','ing-patatine','ing-gyros','ing-pomodoro'],min:30,max:46,speed:12,g:.35});burst(x,y,{n:60});buzz([30,30,60])})
+        burst(x,y,{n:24,imgs:[...got].map(k=>'ing-'+k),min:30,max:46,speed:12,g:.35});burst(x,y,{n:60});buzz([30,30,60])})
       .to(pita,{scale:1,duration:1,ease:'elastic.out(1,.35)'});
-    toast('Patatine DENTRO la pita: uno stile di vita 🍟');
+    toast('Pita perfetta. Esattamente come piace a te 💙');
     await wait(2300); res();
   }
 })}
@@ -736,7 +783,7 @@ async function finale(){
       <div class="barcode"></div><div class="shine"></div>
     </div>
     <div class="panel">
-      <p class="msg">Mare turchese, pini fino alla sabbia, aerei a un passo dalla testa e una quantità di <b>pita, patatine e souvlaki</b> ancora tutta da calcolare.</p>
+      <p class="msg">Un'isola minuscola, mare turchese, aerei a un passo dalla testa e una quantità di <b>pita, patatine e souvlaki</b> ancora tutta da calcolare.</p>
       <p class="msg">Fata Lina sarebbe fiera di noi 🧚‍♀️</p>
       <p class="love">Ti amo. Prepara la valigia 💙</p>
       <button class="btn" id="again">Rivivi la missione 🔁</button>
