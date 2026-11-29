@@ -121,7 +121,7 @@ h2{font-size:clamp(26px,7.4vw,36px)}
 .linkb{background:none;border:none;color:#ffd98a;font-weight:700;font-size:.92rem;text-decoration:underline;text-underline-offset:3px;padding:4px}
 
 /* finale */
-.scene.final{justify-content:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-top:calc(env(safe-area-inset-top) + 26px);padding-bottom:calc(env(safe-area-inset-bottom) + 30px)}
+.scene.final{justify-content:flex-start;overflow-y:auto;padding-top:calc(env(safe-area-inset-top) + 26px);padding-bottom:calc(env(safe-area-inset-bottom) + 30px)}
 .fin{width:100%;max-width:400px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;margin:auto 0}
 .dest{font-family:'Fraunces',serif;font-weight:800;font-size:clamp(46px,15vw,80px);line-height:1;letter-spacing:.02em;display:flex;text-shadow:0 5px 0 rgba(10,61,115,.35),0 18px 50px rgba(0,40,100,.5)}
 .dest span{display:inline-block}
@@ -137,9 +137,9 @@ h2{font-size:clamp(26px,7.4vw,36px)}
 .pass-grid small{display:block;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:#5d7590;font-weight:800}
 .pass-grid strong{font-size:.96rem;color:#0a3d73}
 .barcode{height:34px;margin:4px 18px 16px;background:repeating-linear-gradient(90deg,#17324d 0 2px,transparent 2px 4px,#17324d 4px 7px,transparent 7px 9px,#17324d 9px 10px,transparent 10px 13px);opacity:.85}
-.shine{position:absolute;top:0;bottom:0;left:0;width:55%;pointer-events:none;background:linear-gradient(110deg,transparent 15%,rgba(255,255,255,.55) 47%,rgba(160,220,255,.4) 53%,transparent 85%);transform:translate3d(-120%,0,0);will-change:transform;animation:shine 3.4s ease-in-out infinite}
+.shine{position:absolute;top:0;bottom:0;left:0;width:55%;pointer-events:none;background:linear-gradient(110deg,transparent 15%,rgba(255,255,255,.55) 47%,rgba(160,220,255,.4) 53%,transparent 85%);transform:translate3d(-120%,0,0);will-change:transform;animation:shine 3.4s ease-in-out 3s infinite}
 @keyframes shine{0%{transform:translate3d(-120%,0,0)}60%,100%{transform:translate3d(260%,0,0)}}
-.fin .panel{gap:10px;text-align:center;margin-top:6px}
+.fin .panel{gap:10px;text-align:center;margin-top:6px;-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(8,40,90,.55)}
 .msg{line-height:1.5}
 .love{font-family:'Fraunces',serif;font-size:1.55rem;font-weight:800;color:#ffd98a}
 
@@ -780,8 +780,9 @@ function planeBy(){return new Promise(res=>{
 function tilt(el){
   // oscillazione 3D autonoma + trascinamento orizzontale (lo scroll verticale resta libero)
   gsap.set(el,{transformPerspective:900,force3D:true});
-  const idle=gsap.timeline({repeat:-1,yoyo:true,defaults:{ease:'sine.inOut'}})
+  const idle=gsap.timeline({repeat:-1,yoyo:true,paused:true,defaults:{ease:'sine.inOut'}})
     .fromTo(el,{rotationY:-9,rotationX:4},{rotationY:9,rotationX:-4,duration:3.2});
+  gsap.to(el,{rotationY:-9,rotationX:4,duration:1.6,ease:'sine.inOut',onComplete:()=>idle.play()});   // parte morbida, senza scatti
   let drag=null;
   el.addEventListener('pointerdown',e=>{drag={x:e.clientX,ry:gsap.getProperty(el,'rotationY')};idle.pause();gsap.killTweensOf(el,'rotationX,rotationY')});
   el.addEventListener('pointermove',e=>{if(!drag)return;gsap.set(el,{rotationY:Math.max(-28,Math.min(28,drag.ry+(e.clientX-drag.x)*.25))})});
@@ -823,9 +824,9 @@ async function finale(){
     .add(()=>{cannon(true);cannon(false);flashIt(.4);buzz([80,40,80,40,200])},.5)
     .from($('.kicker',s),{opacity:0,y:-10,duration:.5},.2)
     .from($('.geo',s),{opacity:0,y:10,duration:.5},1.3)
-    .from($('.pass',s),{rotationY:-110,y:60,opacity:0,transformPerspective:1000,duration:1.3,ease:'back.out(1.2)'},1.5)
+    .fromTo($('.pass',s),{y:150,scale:.82,rotation:-7,opacity:0},{y:0,scale:1,rotation:0,opacity:1,duration:1.1,ease:'expo.out'},1.5)
     .from($('.fin .panel',s),{opacity:0,y:30,duration:.8,ease:'expo.out'},2.4)
-    .add(()=>tilt($('.pass',s)),2.9);
+    .add(()=>tilt($('.pass',s)),2.7);
   gsap.to(letters,{y:-8,duration:1.4,stagger:{each:.1,repeat:-1,yoyo:true},ease:'sine.inOut',delay:2.6});
   for(let i=0;i<8;i++)setTimeout(()=>firework(rand(W()*.15,W()*.85),rand(H()*.08,H()*.4)),900+i*520);
   setTimeout(()=>imgRain(['pita-wrap','souvlaki','ing-patatine','icon-grecia','icon-cuore','icon-pino'],36),2800);
