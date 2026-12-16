@@ -2,20 +2,22 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cut, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#060a1c">
 <meta name="robots" content="noindex">
-<title>Missione G</title>
+<link rel="icon" href="data:,">
+<title>Per Valeria</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;1,9..144,600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:#060a1c}
 body{font-family:'Nunito',system-ui,sans-serif;color:#fff;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;color:inherit}
+img{-webkit-user-drag:none}
 
-/* ---------- mondo ---------- */
+/* ---------- cielo (prologo e finale) ---------- */
 #world{position:fixed;inset:0;overflow:hidden}
 #sky{position:absolute;inset:0}
 #stars{position:absolute;inset:0;width:100%;height:100%}
@@ -28,97 +30,223 @@ button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #sea .l3{height:52%;animation-duration:11s}
 @keyframes drift{to{transform:translateX(-50%)}}
 
-/* ---------- HUD ---------- */
-#hud{position:fixed;top:0;left:0;right:0;z-index:20;padding:calc(env(safe-area-inset-top) + 14px) 16px 0;display:flex;align-items:center;justify-content:space-between;opacity:0;pointer-events:none}
-#hud.on{pointer-events:auto}
-.hud-label{font-weight:800;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;opacity:.85}
-.slots{display:flex;gap:6px}
-.slot{width:34px;height:34px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.45);background:rgba(255,255,255,.06);font-size:17px;display:grid;place-items:center;color:#fff;padding:0}
-.slot img{width:25px;height:25px;object-fit:contain}
-.slot.full{border:1.5px solid #fff;background:rgba(255,255,255,.94);box-shadow:0 0 18px rgba(255,255,255,.55)}
-
-/* ---------- scene ---------- */
-#stage{position:fixed;inset:0;z-index:10}
-.scene{position:absolute;inset:0;padding:calc(env(safe-area-inset-top) + 62px) 16px calc(env(safe-area-inset-bottom) + 16px);display:flex;flex-direction:column;justify-content:center;align-items:center}
-.panel{width:100%;max-width:420px;background:rgba(8,18,48,.34);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:22px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:12px}
+/* ---------- testi e bottoni ---------- */
+#stage{position:fixed;inset:0;z-index:12;pointer-events:none}
+#stage>*{pointer-events:auto}
+.scene{position:absolute;inset:0;padding:calc(env(safe-area-inset-top) + 30px) 16px calc(env(safe-area-inset-bottom) + 16px);display:flex;flex-direction:column;justify-content:center;align-items:center}
+.panel{width:100%;max-width:420px;background:rgba(8,18,48,.5);-webkit-backdrop-filter:blur(14px) saturate(1.3);backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.16);border-radius:28px;padding:22px 18px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);display:flex;flex-direction:column;gap:12px}
 .kicker{font-size:.7rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#ffd98a}
-h1,h2{font-family:'Fraunces',Georgia,serif;font-weight:800;line-height:1.06;letter-spacing:-.01em;text-wrap:balance}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:800;line-height:1.06;letter-spacing:-.01em;text-wrap:balance}
 h1{font-size:clamp(40px,12vw,58px);text-shadow:0 6px 40px rgba(120,150,255,.35)}
-h2{font-size:clamp(26px,7.4vw,36px)}
+h2{font-size:clamp(25px,7vw,34px)}
+h3{font-size:clamp(21px,5.6vw,26px)}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .14em;margin-bottom:-.14em}
 .c{display:inline-block}
 .sub{font-size:1rem;line-height:1.45;opacity:.92}
-.btn{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;padding:15px 18px;border:none;border-radius:16px;font-weight:800;font-size:1.02rem;background:#fff;color:#0a3d73;box-shadow:0 6px 0 rgba(0,0,0,.22)}
-.btn:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.22)}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;padding:15px 18px;border:none;border-radius:16px;font-weight:800;font-size:1.02rem;background:#0d5eaf;color:#fff;box-shadow:0 6px 0 #0a3d73}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #0a3d73}
+.btn.light{background:#fff;color:#0a3d73;box-shadow:0 6px 0 rgba(0,0,0,.22)}
+.btn[disabled]{opacity:.4}
 
-/* intro */
+/* prologo */
 .intro{width:100%;max-width:420px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:14px}
 .seal-wrap{display:flex;flex-direction:column;align-items:center;gap:16px;margin-top:22px}
 .seal{position:relative;width:150px;height:178px;border:none;background:none;padding:0;touch-action:none;filter:drop-shadow(0 16px 30px rgba(220,50,30,.45))}
-.seal img{width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+.seal img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 .seal svg{position:absolute;left:-16px;top:-18px;width:182px;height:182px;transform:rotate(-90deg);pointer-events:none}
-.shard{position:fixed;top:0;left:0;z-index:52;pointer-events:none;background:url(img/seal-broken.webp) no-repeat;background-size:100% 100%}
 .seal circle{fill:none;stroke:#ffd98a;stroke-width:4;stroke-linecap:round}
+.shard{position:fixed;top:0;left:0;z-index:52;pointer-events:none;background:url(img/seal-broken.webp) no-repeat;background-size:100% 100%}
 .hint{font-size:.85rem;letter-spacing:.04em;opacity:.8}
 
+/* ---------- ambienti punta-e-clicca ---------- */
+.room{position:fixed;inset:0;z-index:10;background:#05070f;overflow:hidden}
+.room .blur{position:absolute;inset:-60px;background:center/cover no-repeat;filter:blur(26px) brightness(.55)}
+.room .scroller{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.room .scroller::-webkit-scrollbar{display:none}
+.room .cv{position:relative;margin:0 auto}
+.room .cv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.hs{position:absolute;transform:translate(-50%,-50%);border:none;background:none;padding:0;border-radius:18px}
+.hs::after{content:'';position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;
+  background:radial-gradient(circle,#fff 0 18%,rgba(255,236,170,.9) 26%,rgba(255,217,138,.35) 48%,transparent 70%);animation:glint 2.4s ease-in-out infinite;pointer-events:none}
+.hs.done::after{opacity:0;animation:none}
+.hs.off::after{display:none}
+@keyframes glint{0%,100%{transform:scale(.55);opacity:.45}50%{transform:scale(1.15);opacity:1}}
+.torch{position:absolute;inset:0;pointer-events:none;--x:50%;--y:55%;
+  background:radial-gradient(circle 95px at var(--x) var(--y),rgba(255,240,200,.06) 0,rgba(3,5,16,.35) 55%,rgba(2,3,12,.975) 100%)}
+.pcard{position:absolute;width:15%;aspect-ratio:1.45;transform:translate(-50%,-50%) rotate(var(--r,0deg));border:none;padding:3px;border-radius:4px;background:#fffdf5;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.pcard i{display:block;width:100%;height:100%;border-radius:2px;background:linear-gradient(135deg,#7fe0ff,#1fa3c9 60%,#0d5eaf)}
+.pcard::after{content:'';position:absolute;inset:-8px;border-radius:10px;box-shadow:0 0 0 2px rgba(255,217,138,.0);animation:pglow 2.2s ease-in-out infinite}
+@keyframes pglow{50%{box-shadow:0 0 18px 4px rgba(255,217,138,.75)}}
+
+/* ---------- HUD, inventario, Fata Lina ---------- */
+#hud{position:fixed;top:0;left:0;right:0;z-index:30;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;display:flex;align-items:center;gap:10px;pointer-events:none;opacity:0}
+#hud .chip{pointer-events:auto;background:rgba(6,12,32,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:7px 12px;font-weight:800;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#ffd98a;white-space:nowrap}
+#letters{display:flex;gap:4px;pointer-events:auto}
+#letters .ls{width:25px;height:30px;border-radius:7px;border:1.5px dashed rgba(255,255,255,.5);background:rgba(6,12,32,.55);display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:800;font-size:16px}
+#letters .ls.full{border:1.5px solid #fff;background:#fff;color:#0a3d73;box-shadow:0 0 14px rgba(255,255,255,.5)}
+#inv{position:fixed;left:10px;right:84px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:30;display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:4px 2px;opacity:0;pointer-events:none}
+#inv::-webkit-scrollbar{display:none}
+#inv.on{pointer-events:auto}
+#inv .it{flex:none;width:52px;height:52px;border-radius:15px;border:1px solid rgba(255,255,255,.25);background:rgba(255,250,235,.92);display:grid;place-items:center;padding:5px;box-shadow:0 6px 16px rgba(0,0,0,.35);font-size:26px}
+#inv .it img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+#fairy{position:fixed;right:10px;bottom:calc(env(safe-area-inset-bottom) + 8px);z-index:46;width:68px;height:68px;border:none;padding:0;border-radius:50%;background:radial-gradient(circle,rgba(255,236,190,.95),rgba(255,200,230,.55) 55%,transparent 72%);opacity:0;pointer-events:none}
+#fairy.on{pointer-events:auto}
+#fairy img{width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.35))}
+#bubble{position:fixed;right:14px;bottom:calc(env(safe-area-inset-bottom) + 84px);z-index:47;max-width:min(300px,calc(100vw - 28px));background:#fff;color:#3b2a6b;border-radius:18px 18px 4px 18px;padding:12px 14px;font-weight:700;line-height:1.4;box-shadow:0 16px 40px rgba(0,0,0,.35);opacity:0;pointer-events:none}
+#bubble small{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#b07d14;margin-bottom:3px;font-weight:800}
+
+/* ---------- finestre (primi piani) ---------- */
+#ov{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top) + 50px) 12px calc(env(safe-area-inset-bottom) + 84px);background:rgba(3,6,20,.72)}
+#ov.on{display:flex}
+.card{position:relative;width:100%;max-width:420px;max-height:100%;overflow-y:auto;overflow-x:hidden;background:#fffaf0;color:#17324d;border-radius:24px;padding:22px 18px 18px;box-shadow:0 40px 80px -20px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:12px;text-align:center;scrollbar-width:none}
+.card::-webkit-scrollbar{display:none}
+.card .kicker{color:#b07d14}
+.card.dark{background:linear-gradient(180deg,#0f2456,#0a1838);color:#fff;border:1px solid rgba(255,255,255,.14)}
+.card.dark .kicker{color:#ffd98a}
+.card.pic{padding:0;background:#000;overflow:hidden;max-width:min(420px,calc((100dvh - 150px)*.5625))}
+.mx{position:absolute;top:10px;right:10px;z-index:9;width:36px;height:36px;border-radius:50%;border:none;background:rgba(10,42,85,.1);color:#0a3d73;font-weight:800;font-size:16px}
+.card.dark .mx,.card.pic .mx{background:rgba(255,255,255,.88);color:#0a3d73}
+.lead{font-size:1rem;line-height:1.45;color:#3d5673}
+.card.dark .lead{color:rgba(255,255,255,.88)}
+.sprite{width:150px;height:130px;object-fit:contain;margin:0 auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.2))}
+.note{position:relative;background:#fff8dd;border-radius:6px;padding:20px 18px;font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:1.15rem;line-height:1.4;color:#17324d;box-shadow:0 10px 24px rgba(0,0,0,.14);transform:rotate(-1.5deg)}
+.note .sig{display:block;text-align:right;margin-top:8px;font-size:1rem}
+.postit{background:#ffe680;color:#4a3b00;font-family:'Fraunces',serif;font-style:italic;font-weight:600;padding:12px 14px;border-radius:3px;transform:rotate(2deg);box-shadow:0 8px 18px rgba(0,0,0,.18);font-size:1.05rem}
+
+/* lettera trovata */
+.ltiles{display:flex;justify-content:center;gap:12px;margin:8px 0}
+.ltile{width:76px;height:88px;border-radius:16px;background:linear-gradient(180deg,#fff,#e4f0ff);color:#0a3d73;display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:800;font-size:52px;box-shadow:0 8px 0 #8fb6d9,0 18px 30px rgba(0,0,0,.25)}
+.flyer{position:fixed;top:0;left:0;z-index:58;pointer-events:none}
+img.flyer{width:56px;height:56px;object-fit:contain}
+.tilefly{display:grid;place-items:center;background:#fff;color:#0a3d73;border-radius:10px;font-family:'Fraunces',serif;font-weight:800;font-size:24px}
+
+/* calendario */
+.cal{background:#fff;border-radius:16px;padding:12px 10px;box-shadow:0 8px 20px rgba(10,42,85,.1);touch-action:pan-y}
+.cal-h{display:flex;align-items:center;justify-content:space-between}
+.cal-h b{font-family:'Fraunces',serif;font-size:1.35rem}
+.cal-h button{width:40px;height:40px;border-radius:12px;border:none;background:#eef4fb;color:#0a3d73;font-size:20px;font-weight:800}
+.cal-g{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:8px}
+.cal-g span{aspect-ratio:1;display:grid;place-items:center;font-weight:800;font-size:.9rem;border-radius:8px;position:relative}
+.cal-g .wd{font-size:.62rem;color:#8a97a8;aspect-ratio:auto;padding:2px 0}
+.cal-g .mk i{position:absolute;right:-3px;top:-6px;font-style:normal;font-size:.85rem}
+.cal-g .circ::before{content:'';position:absolute;inset:1px;border:2.5px solid #e2574c;border-radius:50% 46% 52% 44%;transform:rotate(-8deg)}
+.cal-n{min-height:2.8em;font-family:'Fraunces',serif;font-style:italic;font-weight:600;color:#5d7590;margin-top:8px}
+
+/* lucchetto */
+.lock{display:flex;justify-content:center;gap:16px;margin:6px 0}
+.pair{display:flex;flex-direction:column;align-items:center;gap:4px}
+.pair small{font-weight:800;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:#b07d14}
+.pw{display:flex;gap:5px}
+.wheel{display:flex;flex-direction:column;align-items:center;gap:4px}
+.wheel button{width:54px;height:36px;border:none;border-radius:10px;background:#eef4fb;color:#0a3d73;font-size:16px}
+.wheel b{width:54px;height:66px;display:grid;place-items:center;background:linear-gradient(180deg,#c9a24a,#f7e7b4 45%,#c9a24a);border-radius:10px;font-family:'Fraunces',serif;font-size:38px;color:#3b2a00;box-shadow:inset 0 -6px 10px rgba(0,0,0,.2),0 6px 14px rgba(0,0,0,.15);touch-action:none}
+.shackle{font-size:54px;line-height:1}
+
+/* armadio, valigia, lavagna, mappe: immagine a tutto schermo con elementi sopra */
+.picwrap{position:relative;width:100%;aspect-ratio:9/16}
+.picwrap>img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.picwrap .cap{position:absolute;left:0;right:0;top:0;padding:16px 52px 26px 16px;background:linear-gradient(180deg,rgba(3,8,24,.78),transparent);color:#fff;text-align:left;font-weight:800;line-height:1.3;z-index:3;pointer-events:none}
+.picwrap .cap small{display:block;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:#ffd98a}
+.door{position:absolute;top:8%;bottom:9%;width:38.5%;border:none;padding:0;background:
+  linear-gradient(90deg,rgba(0,0,0,.18),transparent 12%,transparent 88%,rgba(0,0,0,.25)),
+  repeating-linear-gradient(90deg,#b86a2b 0 7px,#c57a36 7px 15px,#ad6126 15px 22px);
+  box-shadow:inset 0 0 0 6px #8e4b1a,inset 0 0 0 9px #d08a45,0 0 30px rgba(0,0,0,.4);border-radius:8px;z-index:2}
+.door::before{content:'';position:absolute;inset:14% 16% 52%;border-radius:6px;box-shadow:inset 0 0 0 4px #8e4b1a,inset 0 0 0 6px #d9955a}
+.door::after{content:'';position:absolute;inset:54% 16% 10%;border-radius:6px;box-shadow:inset 0 0 0 4px #8e4b1a,inset 0 0 0 6px #d9955a}
+.door.l{left:11.5%;transform-origin:left center}
+.door.r{right:11.5%;transform-origin:right center}
+.door i{position:absolute;top:49%;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,#d8a73c 60%,#8a5d10);z-index:2}
+.door.l i{right:9%}.door.r i{left:9%}
+.pick{position:absolute;transform:translate(-50%,-50%);border:none;background:none;padding:0;border-radius:50%;z-index:1}
+.pick::after{content:'';position:absolute;inset:18%;border-radius:50%;box-shadow:0 0 0 2px rgba(255,236,170,.9),0 0 22px 6px rgba(255,217,138,.6);animation:glint 2s ease-in-out infinite}
+.pick.got{visibility:hidden}
+.drag{position:absolute;width:21%;aspect-ratio:1;transform:translate(-50%,-50%);touch-action:none;z-index:2}
+.drag img{width:100%;height:100%;object-fit:contain;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.3))}
+.bin{position:absolute;left:50%;top:50%;width:62%;transform:translate(-50%,-50%);pointer-events:none}
+.cnt{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:99px;background:#ffd98a;color:#0a3d73;font-weight:800}
+.board-ui{position:absolute;left:8px;right:8px;bottom:8px;z-index:3;padding:14px 12px 12px;border-radius:18px;color:#fff;background:rgba(6,14,36,.93);border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:10px}
+.aslots{display:flex;justify-content:center;gap:4px}
+.as{flex:1;max-width:40px;aspect-ratio:.82;border-radius:9px;border:2px dashed rgba(255,255,255,.5);display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:800;font-size:clamp(17px,5.4vw,24px);color:#0a3d73}
+.as.full{border:2px solid #fff;background:#fff}
+.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:7px}
+.tile{width:44px;height:48px;border-radius:12px;border:none;background:linear-gradient(180deg,#fff,#dceeff);color:#0a3d73;font-family:'Fraunces',serif;font-weight:800;font-size:22px;box-shadow:0 5px 0 #8fb6d9}
+.tile.used{visibility:hidden}
+.row2{display:flex;gap:8px}
+.row2 .btn{padding:12px}
+
 /* pita */
-.pita-zone{position:relative;height:150px;display:grid;place-items:center}
-.pita{width:170px;height:140px;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
-.filling{position:absolute;top:2px;left:0;right:0;display:flex;justify-content:center;gap:0;z-index:2}
-.filling img{width:40px;height:40px;object-fit:contain;margin:0 -3px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.pita-zone{position:relative;height:140px;display:grid;place-items:center}
+.pita{width:160px;height:130px;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(0,0,0,.35))}
+.filling{position:absolute;top:2px;left:0;right:0;display:flex;justify-content:center;z-index:2}
+.filling img{width:40px;height:40px;object-fit:contain;margin:0 -3px}
 .chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:9px 4px;color:#fff;font-weight:700;font-size:.82rem;display:flex;flex-direction:column;align-items:center;gap:3px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:9px 4px;font-weight:700;font-size:.82rem;display:flex;flex-direction:column;align-items:center;gap:3px}
 .chip img{width:38px;height:38px;object-fit:contain}
+.chip.used{opacity:.3}
 .foods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.food{position:relative;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-weight:800;font-size:.95rem}
-.food img{width:96px;height:84px;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.35));pointer-events:none}
+.food{position:relative;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:.95rem}
+.food img{width:90px;height:78px;object-fit:contain;pointer-events:none}
 .food.no{opacity:.45}
 .food .x{position:absolute;top:8px;right:8px;background:#e2574c;color:#fff;font-size:.62rem;letter-spacing:.12em;padding:4px 8px;border-radius:99px}
 .food.yes{background:rgba(255,255,255,.95);color:#0a3d73;box-shadow:0 0 40px rgba(255,217,138,.8)}
-.cnt{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:99px;background:#ffd98a;color:#0a3d73;font-weight:800}
-.build{display:flex;flex-direction:column;gap:12px}
 .build[hidden]{display:none}
-.chip.used{opacity:.3}
+.stamp{display:inline-block;font-family:Georgia,serif;font-size:2rem;font-weight:700;color:#e2574c;border:3px solid #e2574c;border-radius:10px;padding:2px 14px;transform:rotate(-6deg);margin:4px auto}
 
-/* gratta e vinci */
-.scratch{position:relative;height:178px;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#ffe7f3,#ebe4ff 50%,#d9f3ff);color:#3b2a6b;display:grid;place-items:center;text-align:center}
-.under{display:flex;flex-direction:column;align-items:center}
-.scratch .fairy{width:80px;height:80px;object-fit:contain}
-.fl{font-family:'Fraunces',serif;font-size:42px;font-weight:800;line-height:1.05}
-.scratch small{font-weight:700;opacity:.7}
-.scratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+/* lettera in greco */
+.paper{position:relative;background:url(img/carta.webp) center/100% 100% no-repeat,#fbf1d8;border-radius:6px;padding:26px 22px;text-align:left;color:#3b2a10}
+.greek{font-family:Georgia,'Times New Roman',serif;font-size:1.12rem;line-height:1.55;letter-spacing:.04em;word-spacing:.2em}
+.decoded{min-height:3.2em;background:#0a1838;color:#7fe0ff;border-radius:12px;padding:10px 12px;font-family:ui-monospace,Menlo,monospace;font-size:.86rem;font-weight:700;letter-spacing:.08em;line-height:1.45;text-align:left}
+.decoded.ok{background:#e9f9ee;color:#1d7a43}
+.ps{font-family:'Fraunces',serif;font-style:italic;font-weight:600;color:#17324d;text-align:left}
+.wheelbox{position:relative;display:flex;align-items:center;justify-content:center;gap:6px}
+.wheelbox svg{width:min(250px,64vw);height:auto;touch-action:none}
+.wheelbox>button{width:40px;height:40px;border-radius:50%;border:none;background:#eef4fb;color:#0a3d73;font-size:18px;font-weight:800;flex:none}
 
-/* souvlaki */
-.counter{text-align:center}
-.num{font-family:'Fraunces',serif;font-size:92px;font-weight:800;line-height:1;text-shadow:0 6px 30px rgba(255,190,80,.55);display:inline-block}
-.lbl{font-weight:800;min-height:1.4em;color:#ffd98a}
-.meter{height:10px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:10px}
-.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ffd98a,#ff8a5c);border-radius:99px}
-.tapper{align-self:center;width:116px;height:116px;border-radius:50%;border:none;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#ffe3b0);box-shadow:0 10px 0 #d99a3b,0 20px 40px rgba(0,0,0,.3);margin-top:4px}
+/* piatti */
+.plates{position:relative;height:240px}
+.plate{position:absolute;width:104px;height:104px;border:none;background:none;padding:0}
+.plate img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 16px rgba(0,0,0,.35));pointer-events:none}
+.pshard{position:fixed;top:0;left:0;z-index:52;pointer-events:none;background:url(img/plate.webp) no-repeat;background-size:100% 100%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+.opa{position:fixed;top:0;left:0;z-index:53;pointer-events:none;font-family:'Fraunces',serif;font-weight:800;font-size:44px;color:#ffd98a;text-shadow:0 4px 0 #0a3d73,0 10px 30px rgba(0,0,0,.4)}
+.pin{position:absolute;left:50%;top:48%;width:84px;transform:translate(-50%,-50%);border:none;background:none;padding:0}
+.pin img{width:100%;pointer-events:none}
 
-/* bolle */
-.bubbles{position:relative;height:256px}
-.bubble{position:absolute;width:112px;height:112px;border-radius:50%;border:1px solid rgba(255,255,255,.55);color:#fff;font-weight:800;font-size:1rem;text-shadow:0 2px 8px rgba(0,40,90,.7);padding:0 8px;
-  background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.95) 0 5%,rgba(255,255,255,.25) 11%,rgba(140,215,255,.16) 55%,rgba(255,255,255,.38) 100%);
-  box-shadow:inset -8px -10px 24px rgba(255,255,255,.18),0 10px 30px rgba(0,30,80,.25)}
+/* mappe */
+.mapwrap{overflow:hidden}
+.mapin{position:absolute;inset:0;transform-origin:50% 50%}
+.mapin>img.mapbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.tgt{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;border:none;border-radius:50%;background:rgba(255,255,255,.18);box-shadow:0 0 0 2px rgba(255,255,255,.85),0 4px 14px rgba(0,0,0,.35);padding:0}
+.tgt span{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;white-space:nowrap;font-weight:800;font-size:.74rem;color:#fff;background:rgba(6,20,50,.75);padding:2px 7px;border-radius:99px}
+.tgt.no{opacity:.35}
+.hole{position:absolute;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;border:2.5px dashed #fff;background:rgba(3,30,60,.45);box-shadow:0 0 0 4px rgba(3,30,60,.25)}
+.hole span{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:3px;white-space:nowrap;font-weight:800;font-size:.72rem;color:#fff;background:rgba(6,20,50,.78);padding:2px 7px;border-radius:99px}
+.hole.no{opacity:.35}
+.piece{position:absolute;left:20%;bottom:5%;width:64px;height:64px;margin-left:-32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#ffe9a8 45%,#f4b63f);box-shadow:0 0 24px 6px rgba(255,217,138,.8),0 8px 14px rgba(0,0,0,.35);display:grid;place-items:center;touch-action:none;z-index:4}
+.piece img{width:78%;height:78%;object-fit:contain;pointer-events:none}
+.mpin{position:absolute;width:34px;height:auto;margin:0;transform:translate(-93%,-99%);transform-origin:93% 99%;pointer-events:none;z-index:3;filter:drop-shadow(2px 4px 3px rgba(0,0,0,.4))}
 
-.tapper img{width:78px;height:78px;object-fit:contain;pointer-events:none;transform:rotate(-8deg)}
-@keyframes spin{to{transform:rotate(360deg)}}
+/* cartolina */
+.post{background:#fffdf5;border-radius:10px;padding:10px;box-shadow:0 12px 30px rgba(0,0,0,.2);transform:rotate(-1.5deg)}
+.post .ph{height:130px;border-radius:6px;background:linear-gradient(160deg,#a6e1fa,#1fa3c9 55%,#0d5eaf);display:grid;place-items:center}
+.post .ph img{height:104px;width:auto;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.25))}
+.post .ph b{font-size:70px}
+.post p{font-family:'Fraunces',serif;font-style:italic;font-weight:600;font-size:1.08rem;line-height:1.4;padding:12px 6px 4px;text-align:left}
 
-/* con chi */
+/* tabellone */
+.flap{background:#0b0d12;border-radius:14px;padding:12px 8px;display:flex;flex-direction:column;gap:9px;box-shadow:inset 0 0 0 2px #2a2f3a}
+.frow{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.frow small{font-size:.6rem;letter-spacing:.18em;color:#ffd98a;font-weight:800;padding-left:2px}
+.fcells{display:flex;gap:2px}
+.fc{width:clamp(22px,6.6vw,30px);height:clamp(30px,8.8vw,40px);background:linear-gradient(180deg,#22262f 0 49%,#0b0d12 49% 51%,#1a1d24 51%);color:#f5f1e3;border-radius:4px;display:grid;place-items:center;font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:clamp(15px,4.6vw,22px)}
+
+/* atti */
+#act{position:fixed;inset:0;z-index:45;background:#03050d;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:10px}
+#act.on{display:flex}
+
+/* opzioni (con chi) */
 .opts{display:flex;flex-direction:column;gap:10px}
-.opt{padding:15px 16px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);color:#fff;font-weight:800;font-size:1rem;touch-action:none}
+.opt{padding:15px 16px;border-radius:16px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);font-weight:800;font-size:1rem;touch-action:none}
 .opt.yes{background:#fff;color:#c2185b}
-
-/* anagramma */
-.lslots{display:flex;justify-content:center;gap:5px}
-.ls{flex:1;max-width:44px;aspect-ratio:.82;border-radius:10px;border:2px dashed rgba(255,255,255,.4);display:grid;place-items:center;font-family:'Fraunces',serif;font-weight:800;font-size:clamp(18px,6vw,26px)}
-.ls.full{border:2px solid #fff;background:#fff;color:#0a3d73}
-.tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:4px 0}
-.tile{width:54px;height:58px;border-radius:14px;border:none;background:linear-gradient(180deg,#fff,#dceeff);color:#0a3d73;font-family:'Fraunces',serif;font-weight:800;font-size:26px;box-shadow:0 6px 0 #8fb6d9,0 12px 24px rgba(0,0,0,.25)}
-.tile.used{visibility:hidden}
-.tile.no{background:#ffd4d0}
-.linkb{background:none;border:none;color:#ffd98a;font-weight:700;font-size:.92rem;text-decoration:underline;text-underline-offset:3px;padding:4px}
 
 /* finale */
 .scene.final{justify-content:flex-start;overflow-y:auto;padding-top:calc(env(safe-area-inset-top) + 26px);padding-bottom:calc(env(safe-area-inset-bottom) + 30px)}
@@ -142,34 +270,16 @@ h2{font-size:clamp(26px,7.4vw,36px)}
 .fin .panel{gap:10px;text-align:center;margin-top:6px;-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(8,40,90,.55)}
 .msg{line-height:1.5}
 .love{font-family:'Fraunces',serif;font-size:1.55rem;font-weight:800;color:#ffd98a}
-
-/* ---------- overlay & fx ---------- */
-#overlay{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:24px;perspective:900px}
-#overlay.on{display:grid}
-.clue{width:100%;max-width:340px;background:#fffdf7;color:#17324d;border-radius:22px;padding:24px 20px 18px;text-align:center;box-shadow:0 40px 80px -20px rgba(0,0,0,.6);border-top:6px solid #f4b63f;transform-style:preserve-3d}
-.clue-k{font-size:.72rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#b07d14}
-.clue-i{width:120px;height:110px;object-fit:contain;margin:10px auto 8px;display:block;filter:drop-shadow(0 10px 14px rgba(0,0,0,.18))}
-.clue p{font-size:1.05rem;line-height:1.45;margin-bottom:16px}
-.clue .btn{background:#0d5eaf;color:#fff;box-shadow:0 6px 0 #0a3d73}
-#fx{position:fixed;inset:0;width:100%;height:100%;z-index:55;pointer-events:none}
-#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);z-index:60;width:max-content;max-width:calc(100vw - 32px);background:rgba(255,255,255,.96);color:#0a3d73;border-radius:16px;padding:12px 16px;font-weight:800;font-size:.95rem;line-height:1.35;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.3);opacity:0;pointer-events:none}
-#flash{position:fixed;inset:0;background:#fff;opacity:0;z-index:70;pointer-events:none}
-.flyer{position:fixed;top:0;left:0;z-index:52;font-size:40px;line-height:1;pointer-events:none}
-img.flyer{width:56px;height:56px;object-fit:contain}
-.tilefly{display:grid;place-items:center;background:#fff;color:#0a3d73;border-radius:12px;font-family:'Fraunces',serif;font-weight:800;font-size:24px}
-.bigwave{position:fixed;left:0;top:0;width:100%;height:130vh;z-index:45;pointer-events:none}
-.bigwave svg{display:block;width:100%;height:80px}
-.bigwave .body{height:calc(100% - 80px);background:linear-gradient(180deg,#7fe0ff,#1fa3c9 40%,#0a6fb0)}
-.plates{position:relative;height:250px}
-.plate{position:absolute;width:110px;height:110px;border:none;background:none;padding:0;touch-action:manipulation}
-.plate img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 10px 16px rgba(0,0,0,.35));pointer-events:none}
-.pshard{position:fixed;top:0;left:0;z-index:52;pointer-events:none;background:url(img/plate.webp) no-repeat;background-size:100% 100%;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
-.opa{position:fixed;top:0;left:0;z-index:53;pointer-events:none;font-family:'Fraunces',serif;font-weight:800;font-size:44px;color:#ffd98a;text-shadow:0 4px 0 #0a3d73,0 10px 30px rgba(0,0,0,.4)}
 .flight{position:fixed;top:0;left:0;z-index:30;display:flex;align-items:center;pointer-events:none}
 .banner{background:#fff;color:#0a3d73;font-family:'Fraunces',serif;font-weight:800;font-size:22px;padding:9px 18px;border-radius:4px;white-space:nowrap;box-shadow:0 10px 24px rgba(0,30,80,.3);animation:flutter .35s ease-in-out infinite;transform-origin:right center}
 @keyframes flutter{0%,100%{transform:skewY(-2deg) scaleY(1)}50%{transform:skewY(2deg) scaleY(.92)}}
 .rope{width:44px;height:2px;background:rgba(255,255,255,.85)}
 .plane{width:160px;filter:drop-shadow(0 10px 14px rgba(0,30,80,.35))}
+
+/* fx */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:55;pointer-events:none}
+#toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 54px);z-index:60;width:max-content;max-width:calc(100vw - 32px);background:rgba(255,255,255,.97);color:#0a3d73;border-radius:16px;padding:12px 16px;font-weight:800;font-size:.95rem;line-height:1.35;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.3);opacity:0;pointer-events:none}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;z-index:70;pointer-events:none}
 </style>
 </head>
 <body>
@@ -183,9 +293,14 @@ img.flyer{width:56px;height:56px;object-fit:contain}
     <svg class="l3" viewBox="0 0 2880 100" preserveAspectRatio="none"><path/></svg>
   </div>
 </div>
-<div id="hud"><div class="hud-label">Indizi</div><div class="slots"><button class="slot"></button><button class="slot"></button><button class="slot"></button><button class="slot"></button><button class="slot"></button><button class="slot"></button></div></div>
+<div id="roomHost"></div>
 <main id="stage"></main>
-<div id="overlay"></div>
+<div id="hud"><div class="chip" id="actname"></div><div id="letters"></div></div>
+<div id="inv"></div>
+<div id="ov"></div>
+<div id="act"></div>
+<button id="fairy" aria-label="Chiedi aiuto a Fata Lina"><img src="img/fairy.webp" alt=""></button>
+<div id="bubble"></div>
 <canvas id="fx"></canvas>
 <div id="toast"></div>
 <div id="flash"></div>
@@ -193,7 +308,7 @@ img.flyer{width:56px;height:56px;object-fit:contain}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script>
 /* ===================== utilità ===================== */
-const $=(s,r=document)=>r.querySelector(s);
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const W=()=>innerWidth, H=()=>innerHeight;
 const rand=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.random()*a.length|0];
@@ -202,11 +317,24 @@ const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const seg=(window.Intl&&Intl.Segmenter)?new Intl.Segmenter('it',{granularity:'grapheme'}):null;
 const graphemes=s=>seg?[...seg.segment(s)].map(x=>x.segment):Array.from(s);
+const center=el=>{const r=el.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2]};
 let dpr=Math.min(devicePixelRatio||1,2);
 const IMG={}, src=n=>'img/'+n+'.webp';
-['food-pizza','food-burger','food-sushi','seal','seal-broken','pita-open','pita-wrap','ing-gyros','ing-patatine','ing-pomodoro','ing-cipolla','ing-tzatziki','ing-insalata','fairy','souvlaki','plane','plate','icon-grecia','icon-isola','icon-calendario','icon-pino','icon-lente','icon-aereo','icon-cuore']
-  .forEach(n=>{const i=new Image();i.src=src(n);IMG[n]=i});
+const PRE=['seal','seal-broken','fairy','plane','plate','pita-open','pita-wrap','food-pizza','food-burger','food-sushi',
+  'ing-gyros','ing-patatine','ing-pomodoro','ing-cipolla','ing-tzatziki','ing-insalata','souvlaki','icon-cuore','icon-grecia','icon-pino','icon-isola','icon-lente','icon-aereo',
+  'scene-stanza','scene-armadio','scene-letto','scene-lavagna','scene-cucina','scene-gate','map-europa','map-egeo',
+  'costume','occhiali','infradito','crema','documento','sciarpa','guanti','pala','valigia-aperta','valigia-chiusa','puntina','carta','pacco'];
+function preload(list){list.forEach(n=>{if(IMG[n])return;const i=new Image();i.src=src(n);IMG[n]=i})}
+preload(PRE.slice(0,3));
 function imgEl(n,cls){const i=document.createElement('img');i.src=src(n);i.alt='';i.draggable=false;if(cls)i.className=cls;return i}
+
+/* ===================== stato e salvataggio ===================== */
+const KEY='valeria-escape-v1';
+const fresh=()=>({act:0,done:{},letters:[],inv:[],hint:{},posts:[]});
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){S=fresh()}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const has=k=>!!S.done[k];
+const mark=k=>{S.done[k]=1;save()};
 
 /* ===================== cielo, sole, mare ===================== */
 const SK=[
@@ -218,7 +346,7 @@ const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 const mix=(a,b,k)=>{const A=hx(a),B=hx(b);return 'rgb('+A.map((v,i)=>Math.round(v+(B[i]-v)*k)).join(',')+')'};
 const at=(key,t)=>{for(let i=0;i<SK.length-1;i++){const p=SK[i],q=SK[i+1];if(t<=q.t)return mix(p[key],q[key],(t-p.t)/(q.t-p.t))}return mix(SK[3][key],SK[3][key],0)};
 const world={t:0};
-const sky=$('#sky'), sun=$('#sun'), starsC=$('#stars'), waves=[...document.querySelectorAll('#sea path')], meta=$('meta[name=theme-color]');
+const sky=$('#sky'), sun=$('#sun'), starsC=$('#stars'), waves=$$('#sea path'), meta=$('meta[name=theme-color]');
 [[7,720,40],[6,480,30],[4,1440,22]].forEach(([amp,wl,base],i)=>{
   let d='M0 '+base;
   for(let x=0;x<=2880;x+=24){const y=base+amp*Math.sin(2*Math.PI*x/wl)+amp*.2*Math.sin(2*Math.PI*x/(wl/2)+1);d+=' L'+x+' '+y.toFixed(1)}
@@ -235,13 +363,11 @@ function paintSky(){
   meta.setAttribute('content',top);
 }
 function skyTo(t,d=2.6){gsap.to(world,{t,duration:d,ease:'sine.inOut',onUpdate:paintSky})}
-
-/* stelle e stelle cadenti */
 const sx=starsC.getContext('2d'); let STARS=[], shoot=null;
 function makeStars(){STARS=Array.from({length:Math.round(W()*H()/2400)},()=>({x:rand(0,W()),y:rand(0,H()*.8),r:rand(.4,1.6),p:rand(0,6),s:rand(.6,2)}))}
 function drawStars(ts){
   requestAnimationFrame(drawStars);
-  if(+starsC.style.opacity<=.01)return;
+  if(+starsC.style.opacity<=.01||$('.room'))return;
   sx.setTransform(dpr,0,0,dpr,0,0); sx.clearRect(0,0,W(),H());
   const t=ts/1000; sx.fillStyle='#fff';
   for(const s of STARS){sx.globalAlpha=.3+.7*Math.abs(Math.sin(t*s.s+s.p));sx.beginPath();sx.arc(s.x,s.y,s.r,0,6.283);sx.fill()}
@@ -258,7 +384,6 @@ function drawStars(ts){
 /* ===================== particelle ===================== */
 const fx=$('#fx'), fc=fx.getContext('2d'); let P=[], fxOn=false;
 const COLS=['#ffffff','#ffd98a','#7fe0ff','#1fa3c9','#ff8fb1','#0d5eaf'];
-const EMOJI_FONT='"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
 function starPath(c,r){c.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rr=i%2?r*.38:r;c.lineTo(Math.cos(a)*rr,Math.sin(a)*rr)}c.closePath();c.fill()}
 function tickFx(){
   fc.setTransform(dpr,0,0,dpr,0,0); fc.clearRect(0,0,W(),H());
@@ -270,7 +395,6 @@ function tickFx(){
     else if(p.type==='dot'){fc.beginPath();fc.arc(0,0,p.size/2,0,6.283);fc.fill()}
     else if(p.type==='star'){starPath(fc,p.size/2)}
     else if(p.type==='img'){const im=IMG[p.img];if(im&&im.complete&&im.naturalWidth){const k=p.size/Math.max(im.naturalWidth,im.naturalHeight);fc.drawImage(im,-im.naturalWidth*k/2,-im.naturalHeight*k/2,im.naturalWidth*k,im.naturalHeight*k)}}
-    else{fc.font=p.size+'px '+EMOJI_FONT;fc.textAlign='center';fc.textBaseline='middle';fc.fillText(p.text,0,0)}
     fc.restore();
   }
   fc.globalAlpha=1;
@@ -285,7 +409,7 @@ function add(o){
 function burst(x,y,o={}){
   const n=o.n||40, sp=o.speed||8;
   for(let i=0;i<n;i++){const a=rand(0,Math.PI*2),v=rand(sp*.3,sp);
-    add({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(o.up||0),g:o.g??.22,drag:o.drag||.96,type:o.imgs?'img':pick(o.types||['rect','dot','star']),img:o.imgs?pick(o.imgs):null,color:pick(o.colors||COLS),size:rand(o.min||5,o.max||11),life:rand(60,110)|0,fade:30,text:o.text?pick(o.text):''})}
+    add({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(o.up||0),g:o.g??.22,drag:o.drag||.96,type:o.imgs?'img':pick(o.types||['rect','dot','star']),img:o.imgs?pick(o.imgs):null,color:pick(o.colors||COLS),size:rand(o.min||5,o.max||11),life:rand(60,110)|0,fade:30})}
 }
 function sparkle(x,y,n=3){for(let i=0;i<n;i++)add({x,y,vx:rand(-1.6,1.6),vy:rand(-1.6,.6),g:.03,drag:.96,type:'star',color:pick(['#fff','#ffe9a8','#ffc6e0','#c9f1ff']),size:rand(5,11),life:rand(30,55)|0,fade:25})}
 function cannon(left){for(let i=0;i<110;i++){const a=-Math.PI/2+(left?1:-1)*rand(.12,.6),v=rand(12,24);
@@ -294,23 +418,23 @@ function firework(x,y){const pal=pick([['#ff7aa2','#fff'],['#7fe0ff','#fff'],['#
   burst(x,y,{n:70,types:['dot','star'],speed:7,g:.05,drag:.965,colors:pal,min:3,max:7})}
 function imgRain(list,n){for(let i=0;i<n;i++)add({x:rand(0,W()),y:rand(-H()*.6,-20),vx:rand(-1,1),vy:rand(2,5),g:.1,drag:.995,type:'img',img:pick(list),size:rand(34,54),life:300,fade:40})}
 function flashIt(a=.8){gsap.fromTo('#flash',{opacity:a},{opacity:0,duration:.9,ease:'power2.out'})}
-function resize(){dpr=Math.min(devicePixelRatio||1,2);for(const c of [fx,starsC]){c.width=W()*dpr;c.height=H()*dpr}makeStars();paintSky()}
+function resize(){dpr=Math.min(devicePixelRatio||1,2);for(const c of [fx,starsC]){c.width=W()*dpr;c.height=H()*dpr}makeStars();paintSky();fitRoom()}
 addEventListener('resize',resize);
 
 /* ===================== toast ===================== */
 const toastEl=$('#toast');
-function toast(msg,ms=2600){
+function toast(msg,ms=2800){
   toastEl.innerHTML=msg; gsap.killTweensOf(toastEl);
-  gsap.fromTo(toastEl,{xPercent:-50,y:30,opacity:0,scale:.9},{y:0,opacity:1,scale:1,duration:.45,ease:'back.out(2)'});
-  gsap.to(toastEl,{y:20,opacity:0,duration:.35,delay:ms/1000,ease:'power2.in'});
+  gsap.fromTo(toastEl,{xPercent:-50,y:-20,opacity:0,scale:.9},{y:0,opacity:1,scale:1,duration:.45,ease:'back.out(2)'});
+  gsap.to(toastEl,{y:-14,opacity:0,duration:.35,delay:ms/1000,ease:'power2.in'});
 }
 
-/* ===================== scene ===================== */
+/* ===================== testi animati (prologo, finale) ===================== */
 const stage=$('#stage'); let cur=null;
 function scene(html){const s=document.createElement('section');s.className='scene';s.innerHTML=html;return s}
 function split(el){
   el.innerHTML=el.textContent.split(' ').map(w=>'<span class="w">'+graphemes(w).map(c=>'<span class="c">'+c+'</span>').join('')+'</span>').join(' ');
-  return [...el.querySelectorAll('.c')];
+  return $$('.c',el);
 }
 function exitCurrent(){
   const old=cur; cur=null; if(!old)return Promise.resolve();
@@ -318,69 +442,739 @@ function exitCurrent(){
 }
 async function show(s){
   await exitCurrent(); cur=s; stage.appendChild(s);
-  const chars=[...s.querySelectorAll('.split')].flatMap(split);
+  const chars=$$('.split',s).flatMap(split);
   gsap.timeline()
     .from(s.firstElementChild,{y:50,opacity:0,scale:.94,duration:.8,ease:'expo.out'})
-    .from(s.querySelectorAll('.kicker'),{y:14,opacity:0,duration:.5},'-=.6')
+    .from($$('.kicker',s),{y:14,opacity:0,duration:.5},'-=.6')
     .from(chars,{yPercent:115,opacity:0,rotate:10,duration:.8,ease:'expo.out',stagger:.016},'-=.45')
-    .from(s.querySelectorAll('.in'),{y:28,opacity:0,duration:.7,ease:'expo.out',stagger:.09},'-=.6');
-}
-function fly(from,to,name,reject){
-  return new Promise(res=>{
-    const a=from.getBoundingClientRect(), b=to.getBoundingClientRect(), e=imgEl(name,'flyer');
-    document.body.appendChild(e);
-    const x0=a.left+a.width/2, y0=a.top+a.height/2, x1=b.left+b.width/2, y1=b.top+b.height*.3;
-    gsap.set(e,{x:x0,y:y0,xPercent:-50,yPercent:-50,scale:.8});
-    const tl=gsap.timeline({onComplete:()=>{e.remove();res()}});
-    tl.to(e,{x:x1,duration:.55,ease:'none'},0).to(e,{y:Math.min(y0,y1)-120,duration:.3,ease:'power2.out'},0)
-      .to(e,{y:y1,duration:.25,ease:'power2.in'},.3).to(e,{rotation:360,scale:1.2,duration:.55},0);
-    if(reject)tl.to(e,{x:x1+(Math.random()<.5?-1:1)*W()*.7,y:H()+100,rotation:1080,duration:1,ease:'power1.in'});
-  });
+    .from($$('.in',s),{y:28,opacity:0,duration:.7,ease:'expo.out',stagger:.09},'-=.6');
 }
 
-/* ===================== HUD & indizi ===================== */
-const CLUES=[
-  ['icon-grecia','Per una pita fatta come si deve si torna dove la fanno meglio: in <b>GRECIA</b>.'],
-  ['icon-isola','Fata Lina ha deciso: stavolta niente terraferma. La destinazione è un\'<b>ISOLA</b>.'],
-  ['icon-calendario','Si parte il <b>1° luglio</b> e si torna il <b>4 luglio</b>. Quattro giorni di sole (e di souvlaki).'],
-  ['icon-lente','Un\'isola <b>minuscola</b> delle Sporadi: circa 50 km², più o meno come Ischia, e appena 6.000 abitanti. In compenso ha più di 60 spiagge.'],
-  ['icon-aereo','L\'aeroporto è attaccato al mare: gli aerei atterrano <b>sopra la testa</b> di chi prende il sole.'],
-  ['icon-cuore','Nessun indizio, solo una certezza: ci vai <b>con me</b>.']];
-const slotEls=[...document.querySelectorAll('.slot')];
-function hudIn(){$('#hud').classList.add('on');gsap.to('#hud',{opacity:1,duration:.6});gsap.from(slotEls,{scale:0,stagger:.07,ease:'back.out(3)',duration:.5})}
-function clue(i){
+/* ===================== HUD, lettere, inventario ===================== */
+const ITEMS={
+  biglietto:{e:'💌',d:'«Troppo grande per stare in una scatola. Troppo bello per restare in questa stanza.»'},
+  documento:{i:'documento',d:'La tua carta d\'identità. «Ti servirà. Non chiedere perché.»'},
+  costume:{i:'costume',d:'Un costume. Trovato nell\'armadio. A dicembre.'},
+  occhiali:{i:'occhiali',d:'Occhiali da sole. A dicembre. Sospetto.'},
+  infradito:{i:'infradito',d:'Infradito. Non esattamente da neve.'},
+  crema:{i:'crema',d:'Crema solare protezione 50. Per un sole che qui non c\'è.'},
+  valigia:{i:'valigia-chiusa',d:'La valigia è pronta. Ora manca solo sapere <b>dove</b>.'},
+  pita:{i:'pita-wrap',d:'Sulla carta della pita c\'è un timbro: <b style="font-family:Georgia">οπα!</b> che si legge <b>OPA!</b>'},
+  lettera:{i:'carta',d:'«Cara, a luglio ti aspetto. Porta fame e costume. Opa! La zia» (quale zia, non si sa).'},
+  puntina:{i:'puntina',d:'Una puntina da mappa. Era sotto i cocci.'},
+  c1:{i:'icon-lente',d:'«Un\'isola piccolina: più o meno grande quanto Ischia.»'},
+  c2:{i:'icon-isola',d:'«Più di 60 spiagge. Una diversa per ogni giorno di un\'estate intera.»'},
+  c3:{i:'icon-aereo',d:'«Qui gli aerei atterrano a pochi metri dalla testa di chi prende il sole!»'},
+  c4:{i:'icon-pino',d:'«Pinete fino al mare, nelle Sporadi: l\'Egeo del nord, davanti al Pelio.»'}};
+const hud=$('#hud'), invEl=$('#inv'), lettersEl=$('#letters');
+function renderLetters(){
+  const L=[...S.letters].sort();   // in ordine alfabetico: così la parola non si legge già nella barra
+  lettersEl.innerHTML=S.act===1?Array.from({length:7},(_,i)=>`<div class="ls${L[i]?' full':''}">${L[i]||''}</div>`).join(''):'';
+}
+function renderInv(){
+  invEl.innerHTML=S.inv.map(k=>{const t=ITEMS[k];return `<button class="it" data-k="${k}">${t.i?`<img src="${src(t.i)}" alt="">`:t.e}</button>`}).join('');
+  $$('.it',invEl).forEach(b=>b.onclick=()=>{toast(ITEMS[b.dataset.k].d,4200);gsap.fromTo(b,{scale:1.25},{scale:1,duration:.6,ease:'elastic.out(1,.4)'})});
+}
+function hudOn(name){
+  $('#actname').textContent=name; renderLetters(); renderInv();
+  gsap.to([hud,invEl,'#fairy'],{opacity:1,duration:.6}); invEl.classList.add('on'); $('#fairy').classList.add('on');
+}
+function hudOff(){gsap.to([hud,invEl,'#fairy'],{opacity:0,duration:.4}); invEl.classList.remove('on'); $('#fairy').classList.remove('on'); hideBubble()}
+function flyTo(fromXY,toEl,make){
   return new Promise(res=>{
-    const [icon,text]=CLUES[i], ov=$('#overlay');
-    ov.innerHTML=`<div class="clue"><div class="clue-k">Indizio ${i+1} di 6 sbloccato</div><img class="clue-i" src="${src(icon)}" alt=""><p>${text}</p><button class="btn">Conservalo ✦</button></div>`;
-    ov.classList.add('on');
-    gsap.fromTo(ov,{backgroundColor:'rgba(5,10,30,0)'},{backgroundColor:'rgba(5,10,30,.6)',duration:.4});
-    const card=$('.clue',ov);
-    gsap.fromTo(card,{rotationX:-95,y:140,scale:.7,opacity:0},{rotationX:0,y:0,scale:1,opacity:1,duration:1,ease:'back.out(1.4)'});
-    gsap.from($('.clue-i',ov),{scale:0,rotation:-40,duration:.9,delay:.35,ease:'elastic.out(1,.45)'});
-    setTimeout(()=>{const r=card.getBoundingClientRect();burst(r.left+r.width/2,r.top+60,{n:60,types:['star','dot'],speed:9,g:.08})},380);
+    const e=make(); document.body.appendChild(e);
+    const [x0,y0]=fromXY, b=toEl.getBoundingClientRect(), x1=b.left+b.width/2, y1=b.top+b.height/2;
+    gsap.set(e,{x:x0,y:y0,xPercent:-50,yPercent:-50,scale:1.1});
+    gsap.timeline({onComplete:()=>{e.remove();res()}})
+      .to(e,{x:x1,duration:.75,ease:'power1.inOut'},0)
+      .to(e,{y:Math.min(y0,y1)-90,duration:.35,ease:'power2.out'},0)
+      .to(e,{y:y1,duration:.4,ease:'power2.in'},.35)
+      .to(e,{rotation:360,scale:.6,duration:.75},0);
+  });
+}
+async function give(k,from){
+  if(S.inv.includes(k))return; S.inv.push(k); save();
+  const xy=from?(Array.isArray(from)?from:center(from)):[W()/2,H()/2];
+  renderInv(); const b=$(`.it[data-k="${k}"]`,invEl); b.style.visibility='hidden';
+  b.scrollIntoView({inline:'nearest',block:'nearest'});
+  const t=ITEMS[k];
+  await flyTo(xy,b,()=>{if(t.i)return imgEl(t.i,'flyer');const d=document.createElement('div');d.className='flyer';d.style.fontSize='40px';d.textContent=t.e;return d});
+  b.style.visibility=''; gsap.fromTo(b,{scale:1.6},{scale:1,duration:.8,ease:'elastic.out(1,.4)'}); sparkle(...center(b),6); buzz(15);
+}
+function take(list){S.inv=S.inv.filter(k=>!list.includes(k));save();renderInv()}
+
+/* momento "lettera trovata": la tessera compare e vola nella barra in alto */
+function letterMoment(card,ls,text){
+  return new Promise(res=>{
+    card.innerHTML=`<p class="kicker">${ls.length>1?'Due lettere':'Una lettera'}!</p>
+      <div class="ltiles">${ls.map(l=>`<div class="ltile">${l}</div>`).join('')}</div>
+      <p class="lead">${text||'Tienila da parte: alla fine le lettere ti serviranno.'}</p>
+      <button class="btn">Conserva ✦</button>`;
+    const tiles=$$('.ltile',card);
+    gsap.from(tiles,{rotationY:180,scale:.2,opacity:0,duration:1,stagger:.15,ease:'back.out(1.6)'});
+    setTimeout(()=>{const [x,y]=center(tiles[0]);burst(x,y,{n:50,types:['star','dot'],speed:9,g:.08})},300);
     buzz([30,40,30]);
-    $('.btn',ov).onclick=()=>{
-      const slot=slotEls[i], a=card.getBoundingClientRect(), b=slot.getBoundingClientRect();
-      gsap.to(ov,{backgroundColor:'rgba(5,10,30,0)',duration:.6});
-      gsap.to(card,{x:b.left+b.width/2-(a.left+a.width/2),y:b.top+b.height/2-(a.top+a.height/2),scale:.06,rotation:200,opacity:.5,duration:.75,ease:'power3.in',onComplete:()=>{
-        ov.classList.remove('on'); ov.innerHTML='';
-        slot.innerHTML='<img src="'+src(icon)+'" alt="">'; slot.classList.add('full'); slot.onclick=()=>toast(text,3800);
-        gsap.fromTo(slot,{scale:2.4},{scale:1,duration:1,ease:'elastic.out(1,.4)'});
-        burst(b.left+b.width/2,b.top+b.height/2,{n:24,types:['star','dot'],speed:5,g:.05});
-        buzz(20); res();
-      }});
+    $('.btn',card).onclick=async()=>{
+      $('.btn',card).disabled=true;
+      await Promise.all(tiles.map((t,i)=>{
+        const idx=S.letters.length+i, slot=$$('.ls',lettersEl)[idx];
+        const r=t.getBoundingClientRect(); t.style.visibility='hidden';
+        return flyTo([r.left+r.width/2,r.top+r.height/2],slot,()=>{const d=document.createElement('div');d.className='flyer tilefly';d.style.width='40px';d.style.height='46px';d.textContent=ls[i];return d});
+      }));
+      S.letters.push(...ls); save(); renderLetters();
+      $$('.ls.full',lettersEl).slice(-ls.length).forEach(s=>{gsap.fromTo(s,{scale:2},{scale:1,duration:.9,ease:'elastic.out(1,.4)'});sparkle(...center(s),8)});
+      await closeModal(); res();
     };
   });
 }
 
-/* ===================== INTRO ===================== */
+/* ===================== finestre ===================== */
+const ov=$('#ov'); let modalTask=null;
+function modal(html,{task=null,cls='',close=true}={}){
+  ov.innerHTML=`<div class="card ${cls}">${close?'<button class="mx" aria-label="Chiudi">✕</button>':''}${html}</div>`;
+  ov.classList.add('on'); modalTask=task; hideBubble();
+  const card=$('.card',ov);
+  gsap.fromTo(ov,{backgroundColor:'rgba(3,6,20,0)'},{backgroundColor:'rgba(3,6,20,.72)',duration:.35});
+  gsap.fromTo(card,{y:70,scale:.9,opacity:0},{y:0,scale:1,opacity:1,duration:.6,ease:'back.out(1.5)'});
+  if(close)$('.mx',card).onclick=()=>closeModal();
+  return card;
+}
+function closeModal(){
+  return new Promise(res=>{
+    const card=$('.card',ov); if(!card){res();return}
+    modalTask=null; hideBubble();
+    gsap.to(ov,{backgroundColor:'rgba(3,6,20,0)',duration:.3});
+    gsap.to(card,{y:40,scale:.94,opacity:0,duration:.3,ease:'power2.in',onComplete:()=>{ov.classList.remove('on');ov.innerHTML='';res();refreshRoom()}});
+  });
+}
+
+/* ===================== Fata Lina: aiuti ===================== */
+const HINTS={
+  luce:['È buio pesto. Trascina il dito sullo schermo: fa da torcia.','Gli interruttori, di solito, stanno vicino alle finestre…','È subito a destra della finestra. Toccalo!'],
+  pacco:['Sotto l\'albero c\'è qualcosa di strano.','Un pacco aperto… e vuoto? Toccalo.','Tocca il pacco rosso sotto l\'albero.'],
+  calendario:['Il calendario appeso al muro è fermo a dicembre.','Sfogliarlo non costa niente. Vai avanti di qualche mese…','Vai fino a luglio.'],
+  cassetto:['Una data da ricordare, a luglio… Il calendario sul muro sa tutto.','Sfoglia fino a luglio: c\'è un giorno con la torta. Di chi sarà mai il compleanno? 🎂','Il tuo compleanno: 2 luglio → 0 2 0 7.'],
+  armadio:['Nell\'armadio ci sono solo vestiti invernali. O forse no?','Apri le ante e guarda bene tra i cappotti.','Tocca le ante, poi tutto quello che non è da inverno.'],
+  valigia:['La valigia sopra l\'armadio è vuota.','Mettici dentro solo quello che serve davvero.','Niente sciarpa, guanti o pala. Tutto il resto sì.'],
+  lavagna:['Guarda tutti gli indizi insieme: date d\'estate, costume, documento, valigia…','Cosa si fa con una valigia, un documento e un costume?','È una parola di 7 lettere e comincia con la V.'],
+  frigo:['Partiamo dal frigo: si ragiona meglio a pancia piena.','Cosa mangeremo ogni santo giorno? Pensa alla nostra preferita.','La pita, ovviamente. Poi 3 ingredienti a piacere.'],
+  lettera:['Sul tavolo c\'è una lettera, in un alfabeto strano.','Gira la ruota: ogni lettera strana corrisponde a una nostra. Il timbro della pita (οπα = OPA) ti aiuta.','Gira finché la π interna sta esattamente sotto la P.'],
+  piatti:['Dopo cena, in certi Paesi, i piatti si rompono. Per tradizione.','Tocca la pila di piatti accanto al frigo.','Rompili tutti e 3!'],
+  mappa:['Ora hai una puntina. Dove la pianti?','Alfabeto strano, οπα, gyros, la zia greca…','La Grecia, a sud-est dell\'Italia.'],
+  cartoline:['Ci sono delle cartoline sparse per il gate.','Guarda vicino alle sedie, alla valigia, alle piante…','Sono 4: toccale tutte.'],
+  tabellone:['Il tabellone è vuoto. Va riempito.','Toccalo!','Tocca il tabellone in alto.'],
+  puzzle:['Rileggi le cartoline: piccola, a nord, Sporadi.','Creta è enorme. Santorini e Mykonos sono a sud. Corfù sta dall\'altra parte della Grecia.','È quella in alto, vicino alla costa.']};
+const bubble=$('#bubble');
+function curTask(){
+  if(modalTask)return modalTask;
+  if(S.act===1){if(!has('luce'))return 'luce';if(S.letters.length>=7)return 'lavagna';return ['pacco','calendario','cassetto','armadio','valigia'].find(k=>!has(k))}
+  if(S.act===2)return ['frigo','lettera','piatti','mappa'].find(k=>!has(k));
+  if(S.act===3)return S.posts.length<4?'cartoline':!has('puzzle')?'tabellone':'tabellone';
+}
+let bubbleT=null;
+function hideBubble(){clearTimeout(bubbleT);gsap.to(bubble,{opacity:0,y:10,duration:.25})}
+$('#fairy').onclick=()=>{
+  const t=curTask(); if(!t||!HINTS[t])return;
+  const n=S.hint[t]||0, lvl=Math.min(n,2); S.hint[t]=n+1; save();
+  const tot=Object.values(S.hint).reduce((a,b)=>a+b,0);
+  const pre=['Indizio vago','Indizio chiaro','Va bene, te lo dico'][lvl];
+  const sigh=tot===8?' <i>(Fata Lina inizia a sospettare che tu ci stia prendendo gusto.)</i>':'';
+  bubble.innerHTML=`<small>Fata Lina · ${pre}</small>${HINTS[t][lvl]}${sigh}`;
+  gsap.fromTo(bubble,{opacity:0,y:14,scale:.9},{opacity:1,y:0,scale:1,duration:.45,ease:'back.out(2)'});
+  const f=$('#fairy'); gsap.fromTo(f,{rotation:-14,scale:1.2},{rotation:0,scale:1,duration:.8,ease:'elastic.out(1,.4)'});
+  const [x,y]=center(f); for(let i=0;i<4;i++)sparkle(x+rand(-20,20),y+rand(-20,20),2);
+  clearTimeout(bubbleT); bubbleT=setTimeout(hideBubble,7000);
+};
+bubble.onclick=hideBubble;
+
+/* ===================== ambienti ===================== */
+let room=null;
+const ROOMS={
+  stanza:{img:'scene-stanza',name:'Atto I · La stanza',hs:[
+    {id:'luce',x:64.5,y:41.5,w:12,h:8},
+    {id:'pacco',x:22,y:66,w:24,h:10},
+    {id:'calendario',x:22,y:32,w:18,h:14},
+    {id:'cassetto',x:48,y:56,w:22,h:9},
+    {id:'armadio',x:79,y:50,w:26,h:28},
+    {id:'valigia',x:79,y:31.5,w:22,h:7},
+    {id:'lavagna',x:50,y:84,w:40,h:10,hidden:true}]},
+  cucina:{img:'scene-cucina',name:'Atto II · La cucina',hs:[
+    {id:'frigo',x:82,y:46,w:22,h:20},
+    {id:'lettera',x:36,y:63,w:22,h:8},
+    {id:'piatti',x:65,y:56,w:16,h:9},
+    {id:'mappa',x:50,y:31,w:34,h:13}]},
+  gate:{img:'scene-gate',name:'Atto III · Il gate',hs:[
+    {id:'tabellone',x:51,y:27,w:56,h:16}]}};
+const POSTS=[{id:'c1',x:50,y:73,r:-8},{id:'c2',x:70,y:61,r:9},{id:'c3',x:13,y:63,r:-14},{id:'c4',x:24,y:84,r:6}];
+function fitRoom(){
+  if(!room)return; const cv=$('.cv',room), h=H(), w=h*9/16;
+  cv.style.height=h+'px'; cv.style.width=w+'px';
+  const sc=$('.scroller',room); sc.scrollLeft=(w-W())/2;
+}
+function enterRoom(key){
+  const R=ROOMS[key]; if(room)room.remove();
+  room=document.createElement('div'); room.className='room'; room.dataset.key=key;
+  room.innerHTML=`<div class="blur" style="background-image:url(${src(R.img)})"></div><div class="scroller"><div class="cv"><img src="${src(R.img)}" alt="">
+    ${R.hs.map(h=>`<button class="hs" data-id="${h.id}" style="left:${h.x}%;top:${h.y}%;width:${h.w}%;height:${h.h}%${h.hidden?';display:none':''}" aria-label="${h.id}"></button>`).join('')}
+    ${key==='gate'?POSTS.map(p=>`<button class="pcard" data-post="${p.id}" style="left:${p.x}%;top:${p.y}%;--r:${p.r}deg" aria-label="cartolina"><i></i></button>`).join(''):''}
+    ${key==='stanza'&&!has('luce')?'<div class="torch"></div>':''}</div></div>`;
+  $('#roomHost').appendChild(room); fitRoom();
+  $$('.hs',room).forEach(b=>b.onclick=e=>{if(key==='stanza'&&!has('luce')&&b.dataset.id!=='luce')return;ACT[b.dataset.id](b,e)});
+  $$('.pcard',room).forEach(b=>b.onclick=()=>postcard(b));
+  refreshRoom();
+  if(key==='stanza'&&!has('luce'))darkMode();
+  gsap.fromTo(room,{opacity:0},{opacity:1,duration:1});
+  hudOn(R.name);
+}
+function refreshRoom(){
+  if(!room)return;
+  $$('.hs',room).forEach(b=>{const id=b.dataset.id;b.classList.toggle('done',has(id));
+    if(room.dataset.key==='stanza')b.classList.toggle('off',!has('luce')||(id==='luce'))});
+  if(room.dataset.key==='stanza'){const l=$('.hs[data-id=lavagna]',room);l.style.display=S.letters.length>=7&&!has('lavagna')?'':'none'}
+  if(room.dataset.key==='gate')$$('.pcard',room).forEach(p=>p.style.display=S.posts.includes(p.dataset.post)?'none':'');
+}
+
+/* ===================== ATTO I · la stanza ===================== */
+function darkMode(){
+  const cv=$('.cv',room), d=$('.torch',cv); let moved=0, lastT=0;
+  const mv=e=>{const r=cv.getBoundingClientRect();d.style.setProperty('--x',(e.clientX-r.left)+'px');d.style.setProperty('--y',(e.clientY-r.top)+'px');moved++};
+  cv.addEventListener('pointermove',mv); cv.addEventListener('pointerdown',mv);
+  cv.addEventListener('pointerdown',e=>{if(has('luce')||e.target.dataset.id==='luce')return;const t=Date.now();if(t-lastT>2500){lastT=t;toast(pick(['Buio pesto…','Qui niente. Continua a cercare 🔦','Mmh, solo buio.']),1600)}});
+  setTimeout(()=>{if(!has('luce'))toast('Mmh, è buio. Trascina il dito per fare luce 🔦 e trova l\'interruttore.',4200)},900);
+  room._unmv=()=>{cv.removeEventListener('pointermove',mv)};
+}
+const ACT={};
+ACT.luce=b=>{
+  if(has('luce'))return; mark('luce'); buzz([20,40,20]);
+  const d=$('.torch',room); room._unmv&&room._unmv();
+  flashIt(.5); gsap.to(d,{opacity:0,duration:.9,onComplete:()=>d.remove()});
+  const [x,y]=center(b); burst(x,y,{n:40,types:['star'],colors:['#fff','#ffe9a8'],speed:7,g:.05});
+  refreshRoom();
+  setTimeout(async()=>{
+    const card=modal('',{task:'luce',close:false});
+    await letterMoment(card,['O'],'Accendendo la luce, sull\'interruttore è comparsa una lettera. Ce ne sono altre, nascoste nella stanza.');
+    toast('Ora guardati intorno: tocca gli oggetti che brillano ✨',3600);
+  },1300);
+};
+ACT.pacco=async b=>{
+  const card=modal(`<p class="kicker">Sotto l'albero</p><h3>Un pacco. Vuoto.</h3><img class="sprite" src="${src('pacco')}" alt="">
+    <div class="note">Troppo grande per stare in una scatola.<br>Troppo bello per restare in questa stanza.<span class="sig">— A.</span></div>
+    <button class="btn">${has('pacco')?'Chiudi':'Gira il biglietto'}</button>`,{task:'pacco'});
+  $('.btn',card).onclick=async()=>{
+    if(has('pacco'))return closeModal();
+    const n=$('.note',card); await gsap.to(n,{rotationY:90,duration:.3,ease:'power2.in'});
+    mark('pacco'); give('biglietto',n); await wait(500);
+    await letterMoment(card,['V'],'Sul retro del biglietto c\'era una lettera.');
+  };
+};
+const MESI=['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','Agosto','Settembre','Ottobre','Novembre','Dicembre'];
+ACT.calendario=()=>{
+  let y=2026,m=11;
+  const MARK={'2026-11-25':'🎄','2026-11-31':'🥂','2027-1-14':'❤️','2027-6-2':'🎂','2027-6-3':'☀️'};
+  const NOTE={'2026-11':'Natale. Il regalo c\'è, ma non qui.','2027-0':'Buoni propositi: mangiare meno pita. (Falso.)','2027-1':'San Valentino. Prenotare cena (greca?)','2027-2':'Ancora freddo. Pazienza…','2027-3':'Pasqua. Niente uova: solo souvlaki.','2027-4':'Primo bagno? Troppo presto.','2027-5':'Quasi… 👀','2027-6':'Segnatelo. Anzi no: l\'ho già fatto io. (E il 2 c\'è anche la torta 🎂)','2027-7':'Agosto. Troppo tardi: guarda prima.'};
+  const card=modal(`<p class="kicker">Il calendario</p><div class="cal"><div class="cal-h"><button class="p" aria-label="Mese prima">‹</button><b></b><button class="n" aria-label="Mese dopo">›</button></div><div class="cal-g"></div><div class="cal-n"></div></div><p class="lead">Scorri i mesi con le frecce o con il dito.</p>`,{task:'calendario'});
+  const g=$('.cal-g',card), hd=$('.cal-h b',card), nt=$('.cal-n',card), cal=$('.cal',card);
+  const draw=dir=>{
+    hd.textContent=MESI[m]+' '+y;
+    const first=(new Date(y,m,1).getDay()+6)%7, days=new Date(y,m+1,0).getDate();
+    let h=['L','M','M','G','V','S','D'].map(d=>`<span class="wd">${d}</span>`).join('')+'<span></span>'.repeat(first);
+    for(let d=1;d<=days;d++){const k=y+'-'+m+'-'+d,circ=y===2027&&m===6&&(d===1||d===4);h+=`<span class="${circ?'circ':''}${MARK[k]?' mk':''}">${d}${MARK[k]?`<i>${MARK[k]}</i>`:''}</span>`}
+    g.innerHTML=h; nt.textContent=NOTE[y+'-'+m]||'';
+    if(dir)gsap.fromTo([g,hd],{x:dir*40,opacity:0},{x:0,opacity:1,duration:.35,ease:'power2.out'});
+    if(y===2027&&m===6){
+      gsap.from($$('.circ',g),{scale:2.4,opacity:0,duration:.6,stagger:.25,delay:.2,ease:'back.out(3)'});
+      if(!has('calendario')){mark('calendario');setTimeout(()=>{const c=$('.circ',g);if(c)burst(...center(c),{n:40,speed:7});buzz([30,30,60])},700);
+        setTimeout(()=>letterMoment(card,['I'],'Il 1 e il 4 luglio sono cerchiati, e il 2 c\'è una torta. E dietro al foglio, questa lettera.'),2600)}
+    }
+  };
+  const go=d=>{if(y===2026&&m===11&&d<0)return;if(y===2027&&m===7&&d>0)return;m+=d;if(m>11){m=0;y++}if(m<0){m=11;y--}draw(d);buzz(8)};
+  $('.p',card).onclick=()=>go(-1); $('.n',card).onclick=()=>go(1);
+  let sx0=null; cal.addEventListener('pointerdown',e=>sx0=e.clientX);
+  cal.addEventListener('pointerup',e=>{if(sx0==null)return;const dx=e.clientX-sx0;sx0=null;if(Math.abs(dx)>40)go(dx<0?1:-1)});
+  draw(0);
+};
+ACT.cassetto=()=>{
+  if(has('cassetto')){modal(`<p class="kicker">Il cassetto</p><h3>Vuoto.</h3><p class="lead">Hai già preso tutto quello che c'era.</p>`,{task:'cassetto'});return}
+  const code=[0,0,0,0];
+  const card=modal(`<p class="kicker">La scrivania</p><h3>Un cassetto chiuso a chiave</h3><div class="shackle">🔒</div>
+    <div class="lock">${[0,1].map(g=>`<div class="pair"><small>${g?'mese':'giorno'}</small><div class="pw">${[0,1].map(j=>{const i=g*2+j;return `<div class="wheel" data-i="${i}"><button class="u" aria-label="su">▲</button><b>0</b><button class="d" aria-label="giù">▼</button></div>`}).join('')}</div></div>`).join('')}</div>
+    <p class="lead">Inciso sul lucchetto: <i>«Una data da ricordare. A luglio.»</i></p>`,{task:'cassetto'});
+  const set=(i,d)=>{code[i]=(code[i]+d+10)%10;const b=$$('.wheel b',card)[i];b.textContent=code[i];gsap.fromTo(b,{y:d*-14,opacity:.3},{y:0,opacity:1,duration:.25});buzz(6);check()};
+  $$('.wheel',card).forEach(w=>{const i=+w.dataset.i;$('.u',w).onclick=()=>set(i,1);$('.d',w).onclick=()=>set(i,-1);
+    let y0=null;const b=$('b',w);b.addEventListener('pointerdown',e=>{y0=e.clientY;b.setPointerCapture(e.pointerId)});
+    b.addEventListener('pointermove',e=>{if(y0==null)return;const dy=e.clientY-y0;if(Math.abs(dy)>22){set(i,dy<0?1:-1);y0=e.clientY}});
+    b.addEventListener('pointerup',()=>y0=null)});
+  let done=false;
+  async function check(){
+    if(done||code.join('')!=='0207')return; done=true; mark('cassetto');
+    const sh=$('.shackle',card); sh.textContent='🔓'; gsap.fromTo(sh,{y:0,scale:1},{y:-12,scale:1.3,duration:.5,ease:'back.out(3)'});
+    burst(...center(sh),{n:50,speed:9}); buzz([30,30,90]);
+    await wait(1100);
+    card.innerHTML=`<p class="kicker">Aperto!</p><h3>Nel cassetto c'è…</h3><img class="sprite" src="${src('documento')}" alt=""><p class="lead">…la tua carta d'identità. Con un post-it.</p><div class="postit">Ti servirà. Non chiedere perché.</div><button class="btn">Prendila</button>`;
+    gsap.from($('.sprite',card),{scale:0,rotation:-30,duration:.8,ease:'back.out(2)'});
+    $('.btn',card).onclick=async()=>{await give('documento',$('.sprite',card));await letterMoment(card,['A'],'Sotto la carta d\'identità c\'era un\'altra lettera.')};
+  }
+};
+const WARD=[['costume',51,39],['occhiali',50,55],['crema',63,55],['infradito',50,66]];
+ACT.armadio=()=>{
+  const card=modal(`<div class="picwrap"><img class="bg" src="${src('scene-armadio')}" alt="">
+    <div class="cap"><small>L'armadio</small>${has('armadio')?'Cappotti, maglioni… e niente più sorprese.':'Solo roba da inverno. O no? Apri le ante.'}</div>
+    ${has('armadio')?'':WARD.map(([k,x,y])=>`<button class="pick" data-k="${k}" style="left:${x}%;top:${y}%;width:17%;aspect-ratio:1" aria-label="${k}"></button>`).join('')}
+    <button class="door l" aria-label="anta sinistra"><i></i></button><button class="door r" aria-label="anta destra"><i></i></button></div>`,{task:'armadio',cls:'pic'});
+  const wrap=$('.picwrap',card); gsap.set(wrap,{perspective:900});
+  let open=0;
+  $$('.door',card).forEach(d=>d.onclick=()=>{
+    if(d.dataset.o)return; d.dataset.o=1; open++; buzz(12);
+    gsap.to(d,{rotationY:d.classList.contains('l')?-112:112,duration:.9,ease:'power3.out',onComplete:()=>d.style.pointerEvents='none'});
+    if(open===2&&!has('armadio'))setTimeout(()=>toast('Guarda bene tra i cappotti… 👀',2200),500);
+  });
+  const got=new Set();
+  $$('.pick',card).forEach(p=>p.onclick=async()=>{
+    if(open<2)return; const k=p.dataset.k; if(got.has(k))return; got.add(k); p.classList.add('got');
+    give(k,p); buzz(15);
+    if(got.size===4){mark('armadio');await wait(1300);toast('Costume, occhiali, crema solare… a dicembre? Sospetto. Molto sospetto.',3400);
+      await wait(1200);card.classList.remove('pic');await letterMoment(card,['G'],'In fondo all\'armadio, appesa a una gruccia, c\'era questa.')}
+  });
+};
+const PACK={costume:1,occhiali:1,infradito:1,crema:1,documento:1,sciarpa:'Sciarpa? Dove vai non serve. …Ops, ho detto troppo.',guanti:'Guanti? Fidati: le mani ti servono libere. Per la pita.',pala:'Una pala da neve?! No. Proprio no.'};
+ACT.valigia=()=>{
+  if(has('valigia')){modal(`<p class="kicker">La valigia</p><img class="sprite" src="${src('valigia-chiusa')}" alt=""><p class="lead">Pronta. Manca solo sapere <b>dove</b>.</p>`,{task:'valigia'});return}
+  if(!has('armadio')||!has('cassetto')){toast('Una valigia vuota. Cosa ci metteresti dentro? Prima trova cosa 🧳',3200);return}
+  const keys=shuffle(Object.keys(PACK)), pos=[[17,24],[50,22],[83,24],[14,74],[86,74],[29,87],[71,87],[50,84]];
+  const card=modal(`<div class="picwrap"><img class="bg" src="${src('scene-letto')}" alt="">
+    <div class="cap"><small>Fai la valigia</small>Trascina dentro quello che serve. <span class="cnt">0/5</span></div>
+    <img class="bin" src="${src('valigia-aperta')}" alt="">
+    ${keys.map((k,i)=>`<div class="drag" data-k="${k}" style="left:${pos[i][0]}%;top:${pos[i][1]}%"><img src="${src(k)}" alt=""></div>`).join('')}</div>`,{task:'valigia',cls:'pic'});
+  const bin=$('.bin',card); let n=0;
+  $$('.drag',card).forEach(el=>{
+    gsap.from(el,{scale:0,rotation:rand(-60,60),duration:.7,delay:rand(.1,.5),ease:'back.out(2)'});
+    let st=null;
+    el.addEventListener('pointerdown',e=>{e.preventDefault();el.setPointerCapture(e.pointerId);st={x:e.clientX,y:e.clientY,ox:gsap.getProperty(el,'x'),oy:gsap.getProperty(el,'y')};gsap.to(el,{scale:1.2,duration:.2});el.style.zIndex=5});
+    el.addEventListener('pointermove',e=>{if(st)gsap.set(el,{x:st.ox+e.clientX-st.x,y:st.oy+e.clientY-st.y})});
+    const up=e=>{
+      if(!st)return; const s0=st; st=null; el.style.zIndex='';
+      const r=bin.getBoundingClientRect(), inside=e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top+r.height*.15&&e.clientY<r.bottom;
+      const back=()=>gsap.to(el,{x:s0.ox,y:s0.oy,scale:1,rotation:0,duration:.7,ease:'elastic.out(1,.5)'});
+      if(!inside)return back();
+      const v=PACK[el.dataset.k];
+      if(v!==1){gsap.to(el,{rotation:360,duration:.5});back();toast(v,3000);buzz(60);return}
+      el.style.pointerEvents='none'; n++; buzz(18);
+      const [bx,by]=center(bin), [ex,ey]=center(el);
+      gsap.to(el,{x:'+='+(bx-ex),y:'+='+(by-ey+10),scale:.3,opacity:0,duration:.45,ease:'power2.in'});
+      sparkle(bx,by,8);
+      const c=$('.cnt',card); c.textContent=n+'/5'; gsap.fromTo(c,{scale:1.6},{scale:1,duration:.5,ease:'back.out(3)'});
+      gsap.fromTo(bin,{scaleY:.92},{scaleY:1,duration:.6,ease:'elastic.out(1,.4)'});
+      if(n===5)closeCase();
+    };
+    el.addEventListener('pointerup',up); el.addEventListener('pointercancel',up);
+  });
+  async function closeCase(){
+    mark('valigia'); await wait(500);
+    $$('.drag',card).forEach(d=>gsap.to(d,{opacity:0,scale:.5,duration:.3}));
+    await gsap.to(bin,{scaleY:.1,duration:.3,ease:'power2.in'});
+    bin.src=src('valigia-chiusa'); gsap.to(bin,{scaleY:1,duration:.8,ease:'elastic.out(1,.4)'});
+    burst(...center(bin),{n:70,speed:11}); buzz([30,30,90]);
+    toast('Valigia pronta. Si parte… ma per dove?',3000);
+    take(['costume','occhiali','infradito','crema','documento']); give('valigia',bin);
+    await wait(1800); card.classList.remove('pic');
+    await letterMoment(card,['G','I'],'Sulle due etichette del bagaglio c\'erano scritte due lettere.');
+  }
+};
+
+/* la lavagna: il momento in cui capisce */
+function checkBoard(){if(S.act===1&&S.letters.length>=7&&!has('lavagna')){refreshRoom();setTimeout(()=>{toast('Hai 7 lettere. Fermati un attimo e pensa… 🤔',3200);setTimeout(()=>ACT.lavagna(),2200)},600)}}
+ACT.lavagna=()=>{
+  const L=shuffle(['V','I','A','G','G','I','O','R','E','L']);
+  const card=modal(`<div class="picwrap"><img class="bg" src="${src('scene-lavagna')}" alt="">
+    <div class="cap"><small>Tutti gli indizi</small>Due date d'estate, un costume, un documento, una valigia pronta.</div>
+    <div class="board-ui"><h3>Allora, Sherlock: che cos'è il tuo regalo?</h3>
+      <div class="aslots">${'.......'.split('').map(()=>'<div class="as"></div>').join('')}</div>
+      <div class="tiles">${L.map((l,i)=>`<button class="tile" data-i="${i}">${l}</button>`).join('')}</div>
+      <div class="row2"><button class="btn light" id="bx">Cancella</button><button class="btn" id="bok">È questo!</button></div></div></div>`,{task:'lavagna',cls:'pic'});
+  const slots=$$('.as',card), ans=[];
+  const paint=()=>slots.forEach((s,i)=>{s.textContent=ans[i]?ans[i].l:'';s.classList.toggle('full',!!ans[i])});
+  $$('.tile',card).forEach(t=>t.onclick=()=>{if(ans.length>=7||t.classList.contains('used'))return;t.classList.add('used');ans.push({l:t.textContent,t});paint();buzz(8);gsap.fromTo(slots[ans.length-1],{scale:1.4},{scale:1,duration:.4,ease:'back.out(3)'})});
+  slots.forEach((s,i)=>s.onclick=()=>{const a=ans.splice(i,1)[0];if(a){a.t.classList.remove('used');paint()}});
+  $('#bx',card).onclick=()=>{ans.splice(0).forEach(a=>a.t.classList.remove('used'));paint()};
+  gsap.from($$('.tile',card),{y:-30,scale:.4,opacity:0,stagger:.05,delay:.4,ease:'back.out(2)'});
+  let tries=0;
+  $('#bok',card).onclick=async()=>{
+    const w=ans.map(a=>a.l).join('');
+    if(w==='VIAGGIO'){win();return}
+    tries++; buzz(60); gsap.fromTo($('.aslots',card),{x:-10},{x:0,duration:.6,ease:'elastic.out(1,.25)'});
+    if(w.includes('REGAL'))toast('Sì, è un regalo. Grazie, Sherlock 😂 Ma <i>che</i> regalo?',3400);
+    else if(w.length<7)toast('Usa tutte e 7 le caselle.',2400);
+    else toast(pick(['Mmh, no. Rileggi gli indizi.','Bella parola. Ma no 😅','Fata Lina scuote la testa 🧚‍♀️']),2600);
+    if(tries===3)setTimeout(()=>toast('Psst… c\'è Fata Lina, in basso a destra. Lei aiuta volentieri 🧚‍♀️',3400),2800);
+  };
+  async function win(){
+    mark('lavagna'); buzz([50,50,50,50,200]);
+    slots.forEach((s,i)=>setTimeout(()=>{burst(...center(s),{n:18,speed:7});gsap.fromTo(s,{y:0},{y:-14,yoyo:true,repeat:1,duration:.18})},i*90));
+    await wait(900); cannon(true); cannon(false); flashIt(.4);
+    const ui=$('.board-ui',card);
+    ui.innerHTML=`<p class="kicker">Esatto!</p><h2>È un VIAGGIO ✈️</h2><p class="lead">Ora la domanda vera è un'altra: <b>dove?</b></p><button class="btn light">Apri la porta 🚪</button>`;
+    gsap.from(ui.children,{y:24,opacity:0,stagger:.12,duration:.6,ease:'expo.out'});
+    $('.btn',ui).onclick=async()=>{S.act=2;S.letters=[];save();await closeModal();await doorTo('cucina','Atto II','Dove si va?','Dalla porta entra una luce calda. Profumo di… pita?')};
+  };
+};
+
+/* ===================== passaggi tra atti ===================== */
+async function actCard(kicker,title,sub){
+  const a=$('#act'); a.innerHTML=`<p class="kicker">${kicker}</p><h1 class="split">${title}</h1>${sub?`<p class="sub" style="max-width:340px">${sub}</p>`:''}`;
+  a.classList.add('on'); gsap.set(a,{opacity:1});
+  const chars=split($('h1',a));
+  await gsap.timeline().from($('.kicker',a),{y:12,opacity:0,duration:.5})
+    .from(chars,{yPercent:115,opacity:0,rotate:10,duration:.8,ease:'expo.out',stagger:.03},'-=.2')
+    .from($$('.sub',a),{y:12,opacity:0,duration:.6},'-=.3');
+  await wait(1700);
+  return ()=>gsap.to(a,{opacity:0,duration:.9,onComplete:()=>{a.classList.remove('on');a.innerHTML=''}});
+}
+async function doorTo(key,k,t,s){
+  hudOff(); flashIt(1);
+  if(room)gsap.to(room,{opacity:0,duration:.6});
+  const hide=await actCard(k,t,s);
+  enterRoom(key); hide();
+  if(key==='cucina')setTimeout(()=>toast('Una cucina piena di sole. Il Natale è rimasto di là ☀️',3400),1200);
+  if(key==='gate')setTimeout(()=>toast('Un piccolo aeroporto all\'alba. Il tabellone è vuoto… e in giro ci sono delle cartoline.',4200),1200);
+}
+
+/* ===================== ATTO II · la cucina ===================== */
+ACT.frigo=()=>{
+  if(has('frigo')){const c=modal(`<p class="kicker">Il frigo</p><img class="sprite" src="${src('pita-wrap')}" alt=""><p class="lead">La pita ha lasciato un timbro sulla carta:</p><div class="stamp">οπα!</div><p class="lead">che si legge <b>OPA!</b></p>`,{task:'frigo'});return}
+  const FOODS=[['pizza','Pizza','La pizza la mangiamo tutto l\'anno. Siamo in vacanza, Valeria! 🍕'],
+    ['burger','Hamburger','Hamburger? Troppo americano. Pensa più a est 🧭'],
+    ['sushi','Sushi','Sushi? Troppo a est. Torna un po\' indietro 🍣'],
+    ['pita','Pita gyros',null]];
+  const ING=[['gyros','Gyros'],['patatine','Patatine'],['pomodoro','Pomodoro'],['cipolla','Cipolla'],['tzatziki','Tzatziki'],['insalata','Insalata']];
+  const card=modal(`<p class="kicker">Sul frigo, una ricetta strappata</p><h3>«Quello che mangeremo ogni giorno.» Ma cosa?</h3>
+    <div class="foods">${shuffle([0,1,2,3]).map(i=>`<button class="food" data-i="${i}"><img src="${src(i===3?'pita-wrap':'food-'+FOODS[i][0])}" alt="">${FOODS[i][1]}</button>`).join('')}</div>
+    <div class="build" hidden><div class="pita-zone"><div class="filling"></div><img class="pita" src="${src('pita-open')}" alt=""></div>
+      <div class="chips">${ING.map(i=>`<button class="chip" data-k="${i[0]}"><img src="${src('ing-'+i[0])}" alt="">${i[1]}</button>`).join('')}</div></div>`,{task:'frigo',cls:'dark'});
+  const foods=$$('.food',card);
+  gsap.from(foods,{scale:.4,opacity:0,rotation:()=>rand(-12,12),stagger:.08,delay:.3,duration:.8,ease:'back.out(2)'});
+  foods.forEach(f=>f.onclick=async()=>{
+    const o=FOODS[f.dataset.i]; if(f.classList.contains('no')||card.dataset.chosen)return;
+    if(o[2]){f.classList.add('no');f.insertAdjacentHTML('beforeend','<span class="x">BOCCIATO</span>');gsap.from($('.x',f),{scale:2.5,opacity:0,rotation:-25,duration:.5,ease:'back.out(3)'});buzz(70);toast(o[2]);return}
+    card.dataset.chosen=1; f.classList.add('yes'); buzz([30,30,60]); burst(...center(f),{n:50,types:['star','dot'],speed:9,g:.1});
+    toast('Pita gyros. Ovviamente 💙'); await wait(1200);
+    await gsap.to(foods,{opacity:0,scale:.7,duration:.3,stagger:.04});
+    $('.foods',card).remove(); $('h3',card).textContent='Ottima scelta. Ora componila: 3 ingredienti a piacere.';
+    $('.kicker',card).innerHTML='Pita in costruzione <span class="cnt">0/3</span>';
+    $('.build',card).hidden=false;
+    gsap.from($('.pita',card),{scale:0,rotation:-90,duration:1,ease:'elastic.out(1,.45)'});
+    gsap.from($$('.chip',card),{y:30,opacity:0,scale:.7,stagger:.06,duration:.6,ease:'back.out(2)'});
+  });
+  const got=new Set(); let busy=false;
+  $$('.chip',card).forEach(ch=>ch.onclick=async()=>{
+    const k=ch.dataset.k, pita=$('.pita',card); if(got.size>=3||busy||ch.classList.contains('used'))return;
+    busy=true; ch.classList.add('used'); await flyTo(center(ch),pita,()=>imgEl('ing-'+k,'flyer')); busy=false; got.add(k);
+    const e=imgEl('ing-'+k); $('.filling',card).appendChild(e); gsap.from(e,{scale:0,y:-20,duration:.5,ease:'back.out(3)'});
+    gsap.fromTo(pita,{scaleY:.8,scaleX:1.14},{scaleY:1,scaleX:1,duration:.8,ease:'elastic.out(1,.35)'}); buzz(15);
+    const c=$('.cnt',card); c.textContent=got.size+'/3';
+    if(got.size===3)win(pita);
+  });
+  async function win(pita){
+    mark('frigo'); await wait(300);
+    await gsap.timeline().to($('.filling',card),{scale:0,y:40,opacity:0,duration:.35,ease:'back.in(2)'}).to(pita,{rotation:360,scale:1.3,duration:.6,ease:'power3.inOut'})
+      .add(()=>{pita.src=src('pita-wrap');const [x,y]=center(pita);burst(x,y,{n:24,imgs:[...got].map(k=>'ing-'+k),min:30,max:46,speed:12,g:.35});burst(x,y,{n:60});buzz([30,30,60])})
+      .to(pita,{scale:1,duration:1,ease:'elastic.out(1,.35)'});
+    $$('.chips',card).forEach(c=>c.remove());
+    $('h3',card).textContent='Pita perfetta. Ne mangeremo una al giorno. Minimo.';
+    card.insertAdjacentHTML('beforeend','<p class="lead">Sulla carta c\'è un timbro in un alfabeto strano:</p><div class="stamp">οπα!</div><p class="lead">Si legge <b>OPA!</b> Potrebbe tornare utile…</p><button class="btn light">Tieni la pita</button>');
+    gsap.from($('.stamp',card),{scale:3,opacity:0,rotation:-30,duration:.6,ease:'back.out(2)',delay:.3});
+    $('.btn',card).onclick=async()=>{await give('pita',pita);await closeModal()};
+  }
+};
+/* lettera cifrata con ruota */
+const LAT='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const GR='αβςδεφγηιθκλμνοπϙρστυϝωχψζ'.split('');
+const PLAIN='CARA, A LUGLIO TI ASPETTO. PORTA FAME E COSTUME. OPA! LA ZIA';
+ACT.lettera=()=>{
+  const enc=PLAIN.split('').map(c=>{const i=LAT.indexOf(c);return i<0?c:GR[i]}).join('');
+  const PS='P.S. di Andrea: è la zia greca. O era zia Tecla? Le confondo sempre 🤦‍♂️';
+  let off=has('lettera')?0:9;
+  const card=modal(`<p class="kicker">Sul tavolo, una lettera</p><div class="paper"><div class="greek">${enc}</div></div>
+    <div class="decoded"></div><p class="ps" ${has('lettera')?'':'hidden'}>${PS}</p>
+    <div class="wheelbox"><button class="wl" aria-label="Gira a sinistra">↺</button><svg viewBox="-150 -150 300 300"></svg><button class="wr" aria-label="Gira a destra">↻</button></div>
+    <p class="lead">${has('lettera')?'Decifrata.':'Gira la ruota interna finché la lettera ha senso.'}</p>`,{task:'lettera'});
+  const svg=$('svg',card), dec=$('.decoded',card), step=360/26;
+  let rot=off*step;
+  svg.innerHTML=`<circle r="146" fill="#7a4a1c"/><circle r="140" fill="#c98b4a"/><circle r="112" fill="#8e5a26"/>
+    ${LAT.map((l,i)=>`<text transform="rotate(${i*step}) translate(0,-121)" text-anchor="middle" dominant-baseline="middle" font-family="Nunito" font-weight="800" font-size="15" fill="#2b1600">${l}</text>`).join('')}
+    <g id="inner"><circle r="106" fill="#f3dcae"/><circle r="70" fill="#e2c58b"/>
+    ${GR.map((g,i)=>`<text transform="rotate(${i*step}) translate(0,-89)" text-anchor="middle" dominant-baseline="middle" font-family="Georgia" font-size="19" fill="#0a3d73">${g}</text>`).join('')}
+    <circle r="22" fill="#b07d14"/><circle r="9" fill="#ffd98a"/></g>
+    <path d="M-12 -150 L12 -150 L0 -133 Z" fill="#e2574c"/>`;
+  const inner=$('#inner',svg);
+  const decode=o=>enc.split('').map(c=>{const g=GR.indexOf(c);return g<0?c:LAT[(g+o)%26]}).join('');
+  const paint=()=>{inner.setAttribute('transform',`rotate(${rot})`);const o=((Math.round(rot/step)%26)+26)%26;dec.textContent=decode(o);return o};
+  let done=has('lettera'); if(done)dec.classList.add('ok');
+  paint();
+  const snap=()=>{const o=((Math.round(rot/step)%26)+26)%26;gsap.to({r:rot},{r:Math.round(rot/step)*step,duration:.25,onUpdate(){rot=this.targets()[0].r;paint()},onComplete:()=>check(o)})};
+  const spin=d=>{if(done)return;rot+=d*step;paint();buzz(6);check(((Math.round(rot/step)%26)+26)%26)};
+  $('.wl',card).onclick=()=>spin(-1); $('.wr',card).onclick=()=>spin(1);
+  let a0=null,r0=0;
+  const ang=e=>{const r=svg.getBoundingClientRect();return Math.atan2(e.clientX-(r.left+r.width/2),-(e.clientY-(r.top+r.height/2)))*180/Math.PI};
+  svg.addEventListener('pointerdown',e=>{if(done)return;svg.setPointerCapture(e.pointerId);a0=ang(e);r0=rot});
+  svg.addEventListener('pointermove',e=>{if(a0==null)return;let d=ang(e)-a0;if(d>180)d-=360;if(d<-180)d+=360;rot=r0+d;const o=paint();if(o!==svg._o){svg._o=o;buzz(4)}});
+  const up=()=>{if(a0==null)return;a0=null;snap()};
+  svg.addEventListener('pointerup',up); svg.addEventListener('pointercancel',up);
+  async function check(o){
+    if(done||o!==0)return; done=true; mark('lettera');
+    dec.classList.add('ok'); buzz([30,30,90]); burst(...center(dec),{n:60,speed:9});
+    const ps=$('.ps',card); ps.hidden=false; gsap.from(ps,{opacity:0,y:10,duration:.8,delay:.4});
+    $('.lead:last-of-type',card).textContent='Decifrata!';
+    await wait(1400); toast('Un alfabeto greco, una zia greca (o era Tecla?), OPA… 🤔',3600);
+    card.insertAdjacentHTML('beforeend','<button class="btn">Conserva la lettera</button>');
+    const b=card.lastElementChild; gsap.from(b,{y:20,opacity:0,duration:.5});
+    b.onclick=async()=>{await give('lettera',$('.paper',card));await closeModal()};
+  }
+};
+function shatter(el){
+  const r=el.getBoundingClientRect(), n=7, base=rand(0,Math.PI*2), cuts=[];
+  for(let i=0;i<n;i++)cuts.push(base+(i+rand(-.25,.25))*Math.PI*2/n);
+  cuts.forEach((a0,i)=>{
+    const a1=cuts[(i+1)%n]+(i===n-1?Math.PI*2:0), am=(a0+a1)/2;
+    const pt=a=>(50+75*Math.cos(a)).toFixed(1)+'% '+(50+75*Math.sin(a)).toFixed(1)+'%';
+    const jag=(50+rand(8,22)*Math.cos(am)).toFixed(1)+'% '+(50+rand(8,22)*Math.sin(am)).toFixed(1)+'%';
+    const d=document.createElement('div'); d.className='pshard';
+    d.style.clipPath='polygon(50% 50%,'+pt(a0)+','+pt(am)+','+pt(a1)+','+jag+')';
+    document.body.appendChild(d); gsap.set(d,{x:r.left,y:r.top,width:r.width,height:r.height});
+    const v=rand(70,150);
+    gsap.timeline({onComplete:()=>d.remove()})
+      .to(d,{x:'+='+Math.cos(am)*v,y:'+='+(Math.sin(am)*v-60),rotation:rand(-200,200),duration:.45,ease:'power2.out'})
+      .to(d,{y:'+='+(H()*.7),opacity:0,duration:.9,ease:'power2.in'},'-=.05');
+  });
+  burst(r.left+r.width/2,r.top+r.height/2,{n:26,types:['dot','rect'],colors:['#ffffff','#0d5eaf','#dfe9f3'],speed:9,g:.35,min:3,max:7});
+  const o=document.createElement('div'); o.className='opa'; o.textContent=pick(['OPA!','OPA!','Ωπα!']); document.body.appendChild(o);
+  gsap.set(o,{x:r.left+r.width/2,y:r.top+r.height/2,xPercent:-50,yPercent:-50});
+  gsap.timeline({onComplete:()=>o.remove()}).from(o,{scale:0,rotation:rand(-25,25),duration:.4,ease:'back.out(3)'}).to(o,{y:'-=60',opacity:0,duration:.6,delay:.25});
+}
+ACT.piatti=()=>{
+  if(has('piatti')){modal(`<p class="kicker">I piatti</p><h3>Solo cocci.</h3><p class="lead">OPA! Qui hai già fatto abbastanza danni 😄</p>`,{task:'piatti'});return}
+  if(!has('frigo')||!has('lettera')){toast('I piatti si rompono a fine cena. Prima mangia (e leggi la posta) 😉',3200);return}
+  const card=modal(`<p class="kicker">Tradizione</p><h3>Cena finita. Sai cosa si fa adesso?</h3><p class="lead">Tocca i piatti e grida <b>OPA!</b> <span class="cnt">0/3</span></p><div class="plates"></div>`,{task:'piatti',cls:'dark'});
+  const area=$('.plates',card), spots=[[2,8],[58,14],[30,120]]; let broken=0;
+  spots.forEach((p,i)=>{
+    const b=document.createElement('button'); b.className='plate'; b.innerHTML=`<img src="${src('plate')}" alt="Piatto">`;
+    b.style.left=p[0]+'%'; b.style.top=p[1]+'px'; area.appendChild(b);
+    gsap.from(b,{y:-300,rotation:rand(-200,200),opacity:0,duration:.9,delay:.3+i*.15,ease:'back.out(1.4)'});
+    b.addEventListener('pointerdown',e=>{
+      e.preventDefault(); if(b.dataset.x)return; b.dataset.x=1; gsap.killTweensOf(b);
+      shatter(b); b.style.visibility='hidden'; buzz([20,20,60]); broken++;
+      const c=$('.cnt',card); c.textContent=broken+'/3';
+      gsap.fromTo(card,{x:-7},{x:0,duration:.4,ease:'elastic.out(1,.3)'});
+      if(broken===3)found();
+    });
+  });
+  async function found(){
+    await wait(700);
+    area.insertAdjacentHTML('beforeend',`<button class="pin" aria-label="Puntina"><img src="${src('puntina')}" alt=""></button>`);
+    const pin=$('.pin',area); gsap.from(pin,{scale:0,rotation:-120,duration:.9,ease:'back.out(2)'});
+    burst(...center(pin),{n:40,types:['star'],speed:7,g:.05});
+    $('h3',card).textContent='OPA! E tra i cocci… una puntina.'; $('.lead',card).textContent='Toccala per prenderla.';
+    pin.onclick=async()=>{mark('piatti');await give('puntina',pin);await closeModal();toast('Una puntina… e sul muro c\'è una mappa 🗺️',3000)};
+  }
+};
+const EU=[['Spagna',17,58,'Paella? Bella prova. Ma no 🥘'],['Francia',30,27,'Croissant? Mmh, no 🥐'],['Italia',60,50,'Quella è casa! Più a est 🧭'],['Croazia',76,40,'Fuochino 🔥 Scendi un po\'…'],['Grecia',87,66,null]];
+ACT.mappa=()=>{
+  if(!has('piatti')){toast('Una bella mappa. Peccato che non ci sia niente da appenderci… 📌',3000);return}
+  const card=modal(`<div class="picwrap mapwrap"><div class="mapin"><img class="mapbg" src="${src('map-europa')}" alt="">
+    ${EU.map((c,i)=>`<button class="tgt" data-i="${i}" style="left:${c[1]}%;top:${c[2]}%"><span>${c[0]}</span></button>`).join('')}</div>
+    <div class="cap"><small>La mappa</small>Dove pianti la puntina?</div></div>`,{task:'mappa',cls:'pic'});
+  const mi=$('.mapin',card); let done=false;
+  gsap.from($$('.tgt',card),{scale:0,stagger:.08,delay:.4,duration:.6,ease:'back.out(3)'});
+  $$('.tgt',card).forEach(t=>t.onclick=async()=>{
+    if(done||t.classList.contains('no'))return; const c=EU[t.dataset.i];
+    const p=imgEl('puntina','mpin'); p.style.left=c[1]+'%'; p.style.top=c[2]+'%'; mi.appendChild(p);
+    gsap.from(p,{y:-120,opacity:0,duration:.45,ease:'power3.in'}); setTimeout(()=>gsap.fromTo(p,{scaleY:.85},{scaleY:1,duration:.4,ease:'elastic.out(1,.4)'}),450); buzz(20);
+    if(c[3]){await wait(500);toast(c[3]);t.classList.add('no');gsap.to(p,{y:-40,opacity:0,rotation:40,duration:.5,delay:.5,onComplete:()=>p.remove()});return}
+    done=true; mark('mappa'); await wait(450);
+    burst(...center(t),{n:70,speed:10}); buzz([40,30,40,30,120]);
+    toast('GRECIA! 🇬🇷 Pita, οπα, la zia greca: tutto torna.',3400);
+    take(['puntina']);
+    await wait(1200);
+    gsap.to(p,{scale:1/3.4,duration:1.8,ease:'power3.inOut'}); await gsap.to(mi,{scale:3.4,xPercent:(50-c[1])*3.4,yPercent:(50-c[2])*3.4,duration:1.8,ease:'power3.inOut'});
+    S.act=3; save(); await closeModal();
+    await doorTo('gate','Atto III','Sì, ma quale isola?','La Grecia ha più di 200 isole abitate. Una sola è quella giusta.');
+  });
+};
+
+/* ===================== ATTO III · il gate ===================== */
+const POSTTXT={c1:['icon-lente','Saluti da un\'isola piccolina: più o meno grande quanto Ischia.'],
+  c2:['icon-isola','Qui ci sono più di 60 spiagge. Una diversa per ogni giorno di un\'estate intera.'],
+  c3:['icon-aereo','Attenzione: qui gli aerei atterrano a pochi metri dalla testa di chi prende il sole!'],
+  c4:['icon-pino','Pinete fino al mare. Siamo nelle Sporadi, nell\'Egeo del nord, davanti al Pelio.']};
+function postcard(el){
+  const id=el.dataset.post, [ic,tx]=POSTTXT[id];
+  const card=modal(`<p class="kicker">Una cartolina</p><div class="post"><div class="ph"><img src="${src(ic)}" alt=""></div><p>${tx}</p></div><button class="btn">Tienila</button>`,{task:'cartoline'});
+  gsap.from($('.post',card),{rotationY:-180,duration:.9,ease:'back.out(1.4)'});
+  $('.btn',card).onclick=async()=>{
+    S.posts.push(id); save(); await give(id,$('.post',card)); await closeModal();
+    if(S.posts.length===4){toast('Tutte e 4! Il tabellone delle partenze si è acceso ✨',3200);const t=$('.hs[data-id=tabellone]',room);gsap.fromTo(t,{scale:1.3},{scale:1,duration:1,ease:'elastic.out(1,.4)'})}
+    else toast(`Cartolina ${S.posts.length} di 4`,1800);
+  };
+}
+ACT.tabellone=()=>{
+  if(S.posts.length<4){toast('Il tabellone è vuoto. In giro ci sono delle cartoline: raccoglile tutte.',3200);return}
+  if(has('puzzle'))return flapBoard();
+  puzzle();
+};
+const ISL=[['Corfù',9,33,'Corfù? Quella è nel Mar Ionio, dall\'altra parte 🙃'],['Skiathos',41,34,null],['Mykonos',61,56,'Bella, ma troppo festaiola. E non è nelle Sporadi.'],['Santorini',56,77,'Troppo a sud. E troppo mainstream 😏'],['Creta',54,89,'Creta?! Quella è enorme, altro che Ischia.']];
+function puzzle(){
+  const card=modal(`<div class="picwrap mapwrap"><img class="bg" src="${src('map-egeo')}" alt="">
+    ${ISL.map((c,i)=>`<div class="hole" data-i="${i}" style="left:${c[1]}%;top:${c[2]}%"><span>${c[0]}</span></div>`).join('')}
+    <div class="piece"><img src="${src('icon-isola')}" alt=""></div>
+    <div class="cap"><small>Il puzzle dell'Egeo</small>Hai un solo pezzo: un'isola piccola. Trascinalo dove va, usando le cartoline.</div></div>`,{task:'puzzle',cls:'pic'});
+  const pc=$('.piece',card); let st=null, done=false;
+  gsap.from($$('.hole',card),{scale:0,stagger:.08,delay:.4,duration:.6,ease:'back.out(3)'});
+  gsap.fromTo(pc,{y:0},{y:-8,yoyo:true,repeat:-1,duration:.9,ease:'sine.inOut'});
+  pc.addEventListener('pointerdown',e=>{if(done)return;e.preventDefault();pc.setPointerCapture(e.pointerId);gsap.killTweensOf(pc);st={x:e.clientX,y:e.clientY,ox:gsap.getProperty(pc,'x'),oy:gsap.getProperty(pc,'y')};gsap.to(pc,{scale:1.15,duration:.2})});
+  pc.addEventListener('pointermove',e=>{if(st)gsap.set(pc,{x:st.ox+e.clientX-st.x,y:st.oy+e.clientY-st.y})});
+  const up=async e=>{
+    if(!st)return; st=null;
+    const hit=$$('.hole',card).find(h=>{const r=h.getBoundingClientRect();return Math.hypot(e.clientX-(r.left+r.width/2),e.clientY-(r.top+r.height/2))<44});
+    const back=()=>gsap.to(pc,{x:0,y:0,scale:1,duration:.8,ease:'elastic.out(1,.5)'});
+    if(!hit||hit.classList.contains('no'))return back();
+    const c=ISL[hit.dataset.i];
+    if(c[3]){toast(c[3],3000);buzz(60);hit.classList.add('no');gsap.fromTo(hit,{x:-8},{x:0,duration:.6,ease:'elastic.out(1,.25)'});return back()}
+    done=true; mark('puzzle');
+    const [hx,hy]=center(hit), [px,py]=center(pc);
+    await gsap.to(pc,{x:'+='+(hx-px),y:'+='+(hy-py),scale:.9,duration:.35,ease:'power2.out'});
+    hit.style.borderStyle='solid'; burst(hx,hy,{n:80,speed:11}); flashIt(.3); buzz([40,30,40,30,120]);
+    gsap.fromTo(pc,{boxShadow:'0 0 0 0 rgba(255,217,138,1)'},{boxShadow:'0 0 60px 30px rgba(255,217,138,0)',duration:1.2,repeat:2});
+    $('.cap',card).innerHTML='<small>Incastrato!</small>Piccola, nelle Sporadi, con l\'aeroporto sul mare…';
+    await wait(2600); await closeModal(); flapBoard();
+  };
+  pc.addEventListener('pointerup',up); pc.addEventListener('pointercancel',up);
+}
+function flapBoard(){
+  const ROWS=[['DESTINAZIONE','SKIATHOS'],['PARTENZA','01 LUG'],['RITORNO','04 LUG'],['STATO','IMBARCO']];
+  const card=modal(`<p class="kicker">Partenze</p><div class="flap">${ROWS.map(([l,v])=>`<div class="frow"><small>${l}</small><div class="fcells">${v.padEnd(8,' ').split('').map(ch=>`<span class="fc" data-c="${ch}"> </span>`).join('')}</div></div>`).join('')}</div>
+    <button class="btn" hidden>Vai all'imbarco ✈️</button>`,{task:'tabellone',close:false});
+  const cells=$$('.fc',card), CH='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+  cells.forEach((c,i)=>{
+    const target=c.dataset.c, n=8+i*1.1|0; let k=0;
+    const iv=setInterval(()=>{
+      if(k++>=n){clearInterval(iv);c.textContent=target;gsap.fromTo(c,{scaleY:.6},{scaleY:1,duration:.15});if(i%3===0)buzz(5);return}
+      c.textContent=pick(CH); gsap.fromTo(c,{scaleY:.7},{scaleY:1,duration:.06});
+    },55);
+  });
+  setTimeout(()=>{
+    cannon(true);cannon(false);flashIt(.3);buzz([60,40,60,40,160]);
+    const b=$('.btn',card); b.hidden=false; gsap.from(b,{y:20,opacity:0,duration:.6,ease:'expo.out'});
+    b.onclick=async()=>{S.act=4;save();await closeModal();toFinale()};
+  },55*(10+cells.length*1.1)+300);
+}
+
+/* ===================== FINALE ===================== */
+function chChi(){return new Promise(async res=>{
+  const O=[['Con le amiche 👯‍♀️','Ritenta, sarai più fortunata 😏'],['Da sola 🧳','Neanche per sogno.'],['Con un souvlaki gigante 🍢','Quasi. Ma il souvlaki non ti paga il volo.'],['Con Andrea ❤️',null]];
+  const s=scene(`<div class="panel">
+    <p class="kicker">Un'ultima domanda, giuro</p>
+    <h2 class="split">Con chi ci vai?</h2>
+    <p class="in sub">Scegli bene. Alcune risposte sono… sfuggenti.</p>
+    <div class="in opts">${shuffle([0,1,2,3]).map(i=>`<button class="opt" data-i="${i}">${O[i][0]}</button>`).join('')}</div>
+  </div>`);
+  await show(s); let done=false; const hits={};
+  $$('.opt',s).forEach(b=>{
+    const i=b.dataset.i, o=O[i];
+    if(o[1]){
+      b.addEventListener('pointerdown',e=>{
+        if(done)return; e.preventDefault(); hits[i]=(hits[i]||0)+1; buzz(30);
+        if(hits[i]>=3){toast('Ok, questa opzione l\'ho licenziata 🫡');b.style.pointerEvents='none';gsap.to(b,{y:H(),rotation:rand(-60,60),duration:1.1,ease:'power2.in'});return}
+        toast(o[1]); const pr=b.parentElement.getBoundingClientRect();
+        gsap.to(b,{x:rand(-pr.width*.22,pr.width*.22),y:rand(-60,60),rotation:rand(-12,12),duration:.35,ease:'back.out(2)'});
+      });
+    }else b.onclick=async()=>{
+      if(done)return; done=true; buzz([30,40,30,40,120]);
+      const r=b.getBoundingClientRect(); b.classList.add('yes');
+      gsap.fromTo(b,{scale:1.18},{scale:1,duration:1,ease:'elastic.out(1,.35)'});
+      burst(r.left+r.width/2,r.top+r.height/2,{n:40,imgs:['icon-cuore'],min:22,max:44,speed:12,g:.2});
+      toast('Ovviamente. Non ti libererai mai di me 😘'); await wait(2100); res();
+    };
+  });
+})}
+const PLANE='<img class="plane" src="img/plane.webp" alt="">';
+function planeBy(){return new Promise(res=>{
+  const f=document.createElement('div'); f.className='flight';
+  f.innerHTML='<div class="banner">SKIATHOS ✦ 1–4 LUGLIO</div><div class="rope"></div>'+PLANE;
+  document.body.appendChild(f); const fw=f.offsetWidth;
+  gsap.set(f,{x:-fw-20,y:H()*.3});
+  const trail=()=>{const r=f.getBoundingClientRect();add({x:r.left+rand(0,16),y:r.top+r.height*.5+rand(-10,10),vx:rand(-1,0),vy:rand(-.5,.5),g:0,drag:.97,type:'dot',color:'rgba(255,255,255,.8)',size:rand(6,14),life:50,fade:40})};
+  gsap.ticker.add(trail);
+  gsap.timeline({onComplete:()=>{gsap.ticker.remove(trail);f.remove();res()}})
+    .to(f,{x:W()+60,duration:3.6,ease:'none'},0)
+    .to(f,{y:H()*.2,duration:.9,yoyo:true,repeat:3,ease:'sine.inOut'},0)
+    .fromTo(f,{scale:.7},{scale:1.3,duration:1.8,yoyo:true,repeat:1,ease:'sine.inOut'},0)
+    .add(()=>{buzz([100,50,200,50,100]);gsap.fromTo(['#world','#stage'],{x:0,y:0},{x:'random(-7,7)',y:'random(-7,7)',duration:.05,repeat:15,yoyo:true,repeatRefresh:true,clearProps:'x,y'})},1.5);
+})}
+function tilt(el){
+  gsap.set(el,{transformPerspective:900,force3D:true});
+  const idle=gsap.timeline({repeat:-1,yoyo:true,paused:true,defaults:{ease:'sine.inOut'}})
+    .fromTo(el,{rotationY:-9,rotationX:4},{rotationY:9,rotationX:-4,duration:3.2});
+  gsap.to(el,{rotationY:-9,rotationX:4,duration:1.6,ease:'sine.inOut',onComplete:()=>idle.play()});
+  let drag=null;
+  el.addEventListener('pointerdown',e=>{drag={x:e.clientX,ry:gsap.getProperty(el,'rotationY')};idle.pause();gsap.killTweensOf(el,'rotationX,rotationY')});
+  el.addEventListener('pointermove',e=>{if(!drag)return;gsap.set(el,{rotationY:Math.max(-28,Math.min(28,drag.ry+(e.clientX-drag.x)*.25))})});
+  const end=()=>{if(!drag)return;drag=null;gsap.to(el,{rotationY:-9,rotationX:4,duration:.9,ease:'elastic.out(1,.5)',onComplete:()=>idle.restart()})};
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,end));
+}
+async function toFinale(){
+  hudOff(); world.t=.75; paintSky();
+  if(room){await gsap.to(room,{opacity:0,duration:1});room.remove();room=null}
+  skyTo(1,2); await chChi(); await finale();
+}
+async function finale(){
+  await exitCurrent(); skyTo(1,2.2); flashIt(.6); await wait(400);
+  await planeBy();
+  const s=scene(`<div class="fin">
+    <p class="kicker">Destinazione svelata</p>
+    <div class="dest">${'SKIATHOS'.split('').map(l=>'<span>'+l+'</span>').join('')}</div>
+    <p class="geo">Sporadi · Grecia 🇬🇷</p>
+    <div class="pass">
+      <div class="pass-top"><small>Carta d'imbarco · Classe Amore</small>
+        <div class="route"><div><b>ITA</b><span>Casa nostra</span></div><div class="pl">✈︎</div><div style="text-align:right"><b>JSI</b><span>Skiathos</span></div></div></div>
+      <div class="pass-grid">
+        <div><small>Passeggera</small><strong>Valeria</strong></div>
+        <div><small>Accompagnatore</small><strong>Andrea</strong></div>
+        <div><small>Andata</small><strong>1 luglio</strong></div>
+        <div><small>Ritorno</small><strong>4 luglio</strong></div>
+        <div><small>Bagaglio</small><strong>Costume + fame</strong></div>
+        <div><small>Posto</small><strong>Accanto a me</strong></div>
+      </div>
+      <div class="barcode"></div><div class="shine"></div>
+    </div>
+    <div class="panel">
+      <p class="msg">Un'isola minuscola, mare turchese, aerei a un passo dalla testa e una quantità di <b>pita, patatine e souvlaki</b> ancora tutta da calcolare.</p>
+      <p class="msg">Fata Lina sarebbe fiera di te: hai risolto tutto 🧚‍♀️</p>
+      <p class="love">Ti amo. Prepara la valigia 💙</p>
+      <button class="btn light" id="again">Rivivi la missione 🔁</button>
+    </div>
+  </div>`);
+  s.classList.add('final'); cur=s; stage.appendChild(s);
+  const letters=$$('.dest span',s);
+  gsap.timeline()
+    .from(letters,{y:-H()*.7,rotation:()=>rand(-50,50),opacity:0,duration:1.2,ease:'bounce.out',stagger:.08},0)
+    .add(()=>{cannon(true);cannon(false);flashIt(.4);buzz([80,40,80,40,200])},.5)
+    .from($('.kicker',s),{opacity:0,y:-10,duration:.5},.2)
+    .from($('.geo',s),{opacity:0,y:10,duration:.5},1.3)
+    .fromTo($('.pass',s),{y:150,scale:.82,rotation:-7,opacity:0},{y:0,scale:1,rotation:0,opacity:1,duration:1.1,ease:'expo.out'},1.5)
+    .from($('.fin .panel',s),{opacity:0,y:30,duration:.8,ease:'expo.out'},2.4)
+    .add(()=>tilt($('.pass',s)),2.7);
+  gsap.to(letters,{y:-8,duration:1.4,stagger:{each:.1,repeat:-1,yoyo:true},ease:'sine.inOut',delay:2.6});
+  for(let i=0;i<8;i++)setTimeout(()=>firework(rand(W()*.15,W()*.85),rand(H()*.08,H()*.4)),900+i*520);
+  setTimeout(()=>imgRain(['pita-wrap','souvlaki','ing-patatine','icon-grecia','icon-cuore','icon-pino'],36),2800);
+  $('#again',s).onclick=()=>{localStorage.removeItem(KEY);location.hash='';location.reload()};
+}
+
+/* ===================== PROLOGO ===================== */
 function intro(){return new Promise(async res=>{
   const s=scene(`<div class="intro">
-    <p class="kicker">Messaggio riservato · Segretezza massima</p>
-    <h1 class="split">Ciao Gianfranca.</h1>
-    <p class="in sub">(sì, Valeria, parlo proprio con te)</p>
-    <p class="in sub">Ti ho regalato un viaggio. La destinazione però è <b>top secret</b>: dovrai scoprirla tu, indizio dopo indizio.</p>
-    <div class="in seal-wrap"><button class="seal" aria-label="Apri il sigillo"><svg viewBox="0 0 156 156"><circle cx="78" cy="78" r="74"/></svg><img src="img/seal.webp" alt=""></button><p class="hint">Tieni premuto il sigillo per aprire</p></div>
+    <p class="kicker">Messaggio riservato · Natale 2026</p>
+    <h1 class="split">Ciao Valeria.</h1>
+    <p class="in sub">Il tuo regalo di Natale è nascosto qui dentro. Non ti dirò cos'è: <b>dovrai capirlo da sola.</b></p>
+    <div class="in seal-wrap"><button class="seal" aria-label="Apri il sigillo"><svg viewBox="0 0 156 156"><circle cx="78" cy="78" r="74"/></svg><img src="img/seal.webp" alt=""></button><p class="hint">Tieni premuto il sigillo per entrare</p></div>
   </div>`);
   await show(s);
   const seal=$('.seal',s), ring=$('circle',s), hint=$('.hint',s), C=465;
@@ -402,7 +1196,6 @@ function intro(){return new Promise(async res=>{
   async function breakIt(){
     idle.kill(); hintTw.kill(); buzz([40,30,90]);
     const r=seal.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
-    // il sigillo si spezza: 4 frammenti dell'immagine "seal-broken" volano via
     gsap.set(seal,{opacity:0});
     const quads=[['0 0','50% 0','50% 52%','0 48%',-1,-1],['50% 0','100% 0','100% 50%','50% 52%',1,-1],['0 48%','50% 52%','52% 100%','0 100%',-1,1],['50% 52%','100% 50%','100% 100%','52% 100%',1,1]];
     quads.forEach(q=>{const d=document.createElement('div');d.className='shard';d.style.clipPath='polygon('+q.slice(0,4).join(',')+')';
@@ -416,438 +1209,28 @@ function intro(){return new Promise(async res=>{
   }
 })}
 
-/* ===================== CAP 1 · PITA ===================== */
-function retitle(h,text){
-  return gsap.to(h.querySelectorAll('.c'),{yPercent:-110,opacity:0,stagger:.008,duration:.3,ease:'power2.in'}).then(()=>{
-    h.textContent=text; gsap.from(split(h),{yPercent:115,opacity:0,rotate:10,duration:.75,ease:'expo.out',stagger:.016});
-  });
-}
-function chPita(){return new Promise(async res=>{
-  const FOODS=[['pizza','Pizza','La pizza la mangiamo tutto l\'anno. Siamo in vacanza, Gianfranca! 🍕'],
-    ['burger','Hamburger','Hamburger? Troppo americano. Pensa più a est 🧭'],
-    ['sushi','Sushi','Sushi a mezzanotte? Troppo raffinata per essere vera 🍣'],
-    ['pita','Pita gyros',null]];
-  const ING=[['gyros','Gyros'],['patatine','Patatine'],['pomodoro','Pomodoro'],['cipolla','Cipolla'],['tzatziki','Tzatziki'],['insalata','Insalata']];
-  const s=scene(`<div class="panel">
-    <p class="kicker">Capitolo 1 · Questione di priorità</p>
-    <h2 class="split">Ore 23:40. Hai fame. Cosa ordini?</h2>
-    <p class="in sub">Scegli con il cuore (e con lo stomaco).</p>
-    <div class="in foods">${shuffle([0,1,2,3]).map(i=>`<button class="food" data-i="${i}"><img src="img/${i===3?'pita-wrap':'food-'+FOODS[i][0]}.webp" alt="">${FOODS[i][1]}</button>`).join('')}</div>
-    <div class="build" hidden>
-      <div class="pita-zone"><div class="filling"></div><img class="pita" src="img/pita-open.webp" alt=""></div>
-      <div class="chips">${ING.map(i=>`<button class="chip" data-k="${i[0]}"><img src="img/ing-${i[0]}.webp" alt="">${i[1]}</button>`).join('')}</div>
-    </div>
-  </div>`);
-  await show(s);
-
-  /* fase 1: scegli il cibo */
-  const foods=[...s.querySelectorAll('.food')];
-  gsap.from(foods,{scale:.4,opacity:0,rotation:()=>rand(-12,12),stagger:.08,delay:.5,duration:.8,ease:'back.out(2)'});
-  foods.forEach(f=>gsap.to($('img',f),{y:-6,rotation:rand(-4,4),duration:rand(1.2,1.8),yoyo:true,repeat:-1,ease:'sine.inOut',delay:rand(0,1)}));
-  await new Promise(chosen=>foods.forEach(f=>f.onclick=()=>{
-    const o=FOODS[f.dataset.i]; if(f.classList.contains('no')||s.dataset.chosen)return;
-    if(o[2]){
-      f.classList.add('no'); f.insertAdjacentHTML('beforeend','<span class="x">BOCCIATO</span>');
-      gsap.fromTo(f,{rotation:-6},{rotation:0,duration:.8,ease:'elastic.out(1,.25)'});
-      gsap.from($('.x',f),{scale:2.5,opacity:0,rotation:-25,duration:.5,ease:'back.out(3)'});
-      buzz(70); toast(o[2]); return;
-    }
-    s.dataset.chosen=1; f.classList.add('yes'); buzz([30,30,60]);
-    const r=f.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2,{n:50,types:['star','dot'],speed:9,g:.1});
-    gsap.fromTo(f,{scale:1.15},{scale:1,duration:.8,ease:'elastic.out(1,.35)'});
-    gsap.to(foods.filter(x=>x!==f),{scale:.6,opacity:0,y:30,stagger:.06,duration:.4,ease:'back.in(2)',delay:.25});
-    toast('Pita gyros. Ovviamente. 💙');
-    setTimeout(chosen,1200);
-  }));
-
-  /* fase 2: componila */
-  const sub=$('.sub',s), build=$('.build',s);
-  await gsap.to([$('.foods',s),sub],{opacity:0,y:-20,duration:.35,ease:'power2.in'});
-  $('.foods',s).remove();
-  retitle($('h2',s),'Ottima scelta. Ora componila.');
-  sub.innerHTML='Scegli i tuoi <b>3 ingredienti</b> preferiti. <span class="cnt">0/3</span>';
-  build.hidden=false;
-  gsap.to(sub,{opacity:1,y:0,duration:.5,delay:.3});
-  gsap.from($('.pita',s),{scale:0,rotation:-90,duration:1,ease:'elastic.out(1,.45)',delay:.2});
-  gsap.from(s.querySelectorAll('.chip'),{y:30,opacity:0,scale:.7,stagger:.06,duration:.6,ease:'back.out(2)',delay:.35});
-
-  const pita=$('.pita',s), fill=$('.filling',s), got=new Set(); let finished=false, busy=false;
-  const N=3, cnt=$('.cnt',s);
-  s.querySelectorAll('.chip').forEach(ch=>ch.onclick=async()=>{
-    const k=ch.dataset.k; if(finished||busy||ch.classList.contains('used'))return;
-    busy=true; ch.classList.add('used'); const emo='ing-'+k;
-    await fly(ch,pita,emo); got.add(k); busy=false;
-    const e=imgEl(emo); fill.appendChild(e);
-    gsap.from(e,{scale:0,y:-20,duration:.5,ease:'back.out(3)'});
-    gsap.fromTo(pita,{scaleY:.8,scaleX:1.14},{scaleY:1,scaleX:1,duration:.8,ease:'elastic.out(1,.35)'}); buzz(15);
-    cnt.textContent=got.size+'/'+N; gsap.fromTo(cnt,{scale:1.6},{scale:1,duration:.5,ease:'back.out(3)'});
-    if(got.size>=N){finished=true;s.querySelectorAll('.chip:not(.used)').forEach(c=>gsap.to(c,{opacity:.3,duration:.3}));win()}
-  });
-  async function win(){
-    await wait(250);
-    gsap.timeline()
-      .to(fill,{scale:0,y:40,opacity:0,duration:.35,ease:'back.in(2)'})
-      .to(pita,{rotation:360,scale:1.35,duration:.6,ease:'power3.inOut'})
-      .add(()=>{pita.src='img/pita-wrap.webp';const r=pita.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
-        burst(x,y,{n:24,imgs:[...got].map(k=>'ing-'+k),min:30,max:46,speed:12,g:.35});burst(x,y,{n:60});buzz([30,30,60])})
-      .to(pita,{scale:1,duration:1,ease:'elastic.out(1,.35)'});
-    toast('Pita perfetta. Esattamente come piace a te 💙');
-    await wait(2300); res();
-  }
-})}
-
-/* ===================== CAP 2 · FATA LINA ===================== */
-function fairyFlight(from){return new Promise(res=>{
-  const r=from.getBoundingClientRect(), x0=r.left+r.width/2, y0=r.top+r.height/2;
-  from.style.visibility='hidden';
-  const f=imgEl('fairy','flyer'); f.style.width=f.style.height='96px'; document.body.appendChild(f);
-  gsap.set(f,{x:x0,y:y0,xPercent:-50,yPercent:-50});
-  const trail=()=>sparkle(gsap.getProperty(f,'x')+rand(-12,12),gsap.getProperty(f,'y')+rand(0,22),3);
-  gsap.ticker.add(trail);
-  const tl=gsap.timeline({onComplete:()=>{gsap.ticker.remove(trail);f.remove();from.style.visibility='';
-    gsap.from(from,{scale:0,duration:.8,ease:'elastic.out(1,.4)'});burst(x0,y0,{n:40,types:['star'],speed:6,g:.04});res()}});
-  [[.82,.2],[.15,.36],[.75,.58],[.2,.14],[.55,.42]].forEach(([px,py],i)=>tl.to(f,{x:W()*px,y:H()*py,rotation:i%2?-18:18,scale:i%2?1.2:.9,duration:.55,ease:'sine.inOut'}));
-  tl.to(f,{x:x0,y:y0,rotation:0,scale:1,duration:.6,ease:'power2.out'});
-})}
-function chFata(){return new Promise(async res=>{
-  const s=scene(`<div class="panel">
-    <p class="kicker">Capitolo 2 · Amarcord</p>
-    <h2 class="split">L'ultima volta in Grecia è nata una leggenda.</h2>
-    <p class="in sub">Gratta con il dito per ricordare ✨</p>
-    <div class="in scratch"><div class="under"><img class="fairy" src="img/fairy.webp" alt=""><div class="fl">Fata Lina</div><small>…indimenticabile.</small></div><canvas></canvas></div>
-  </div>`);
-  await show(s);
-  const box=$('.scratch',s), cv=$('canvas',box), c=cv.getContext('2d'), w=box.clientWidth, h=box.clientHeight;
-  cv.width=w*dpr; cv.height=h*dpr; c.scale(dpr,dpr);
-  const g=c.createLinearGradient(0,0,w,h);g.addColorStop(0,'#c9a24a');g.addColorStop(.45,'#f7e7b4');g.addColorStop(.55,'#e9cf86');g.addColorStop(1,'#a8822e');
-  c.fillStyle=g; c.fillRect(0,0,w,h);
-  c.fillStyle='rgba(255,255,255,.4)'; for(let i=0;i<40;i++){c.font=rand(8,16)+'px serif';c.fillText('✦',rand(0,w),rand(0,h))}
-  c.fillStyle='#6d4f12'; c.font='800 20px Nunito, sans-serif'; c.textAlign='center'; c.textBaseline='middle'; c.fillText('GRATTA QUI',w/2,h/2);
-  c.globalCompositeOperation='destination-out'; c.lineWidth=46; c.lineCap='round'; c.lineJoin='round';
-  let down=false, last=null, n=0, done=false;
-  const pos=e=>{const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
-  cv.addEventListener('pointerdown',e=>{down=true;try{cv.setPointerCapture(e.pointerId)}catch(_){};last=pos(e);scratch(e)});
-  cv.addEventListener('pointermove',e=>{if(down)scratch(e)});
-  ['pointerup','pointercancel'].forEach(ev=>cv.addEventListener(ev,()=>{down=false;last=null}));
-  function scratch(e){
-    if(done)return; const p=pos(e);
-    c.beginPath();c.moveTo(last[0],last[1]);c.lineTo(p[0],p[1]);c.stroke();
-    c.beginPath();c.arc(p[0],p[1],23,0,6.283);c.fill(); last=p;
-    sparkle(e.clientX,e.clientY,2);
-    if(++n%6===0)check();
-  }
-  function check(){
-    const d=c.getImageData(0,0,cv.width,cv.height).data; let clear=0,tot=0;
-    for(let i=3;i<d.length;i+=96){tot++;if(d[i]<100)clear++}
-    if(clear/tot>.5)reveal();
-  }
-  async function reveal(){
-    done=true; buzz([20,40,20]);
-    gsap.to(cv,{opacity:0,duration:.6});
-    gsap.fromTo($('.under',box),{scale:.9},{scale:1,duration:.9,ease:'elastic.out(1,.4)'});
-    await wait(500); await fairyFlight($('.fairy',box));
-    toast('Fata Lina ha agitato la bacchetta… ✨'); await wait(1500); res();
-  }
-})}
-
-/* ===================== CAP 3 · SOUVLAKI ===================== */
-function chSouvlaki(){return new Promise(async res=>{
-  const s=scene(`<div class="panel">
-    <p class="kicker">Capitolo 3 · Matematica greca</p>
-    <h2 class="split">4 giorni. Quanti souvlaki?</h2>
-    <p class="in sub">Tocca il bottone a raffica 👇</p>
-    <div class="in counter"><div class="num">0</div><div class="lbl">Si comincia…</div><div class="meter"><i></i></div></div>
-    <button class="in tapper" aria-label="Un souvlaki in più"><img src="img/souvlaki.webp" alt=""></button>
-  </div>`);
-  await show(s);
-  const T=15, num=$('.num',s), lbl=$('.lbl',s), bar=$('.meter i',s), tap=$('.tapper',s); let n=0, done=false;
-  const L={1:'Riscaldamento…',3:'Tre? Siamo in vacanza, non a dieta',6:'Ora ragioniamo 😏',9:'Livello: greca adottiva 🇬🇷',12:'Il cameriere ci chiama per nome',14:'Ancora uno…!'};
-  tap.addEventListener('pointerdown',e=>{
-    e.preventDefault(); if(done)return; n++; num.textContent=n;
-    if(L[n]){lbl.textContent=L[n];gsap.fromTo(lbl,{y:8,opacity:0},{y:0,opacity:1,duration:.3})}
-    gsap.fromTo(num,{scale:1.5,rotation:rand(-10,10)},{scale:1,rotation:0,duration:.45,ease:'back.out(3)'});
-    gsap.fromTo(tap,{scale:.86},{scale:1,duration:.45,ease:'elastic.out(1,.4)'});
-    gsap.to(bar,{width:(n/T*100)+'%',duration:.3});
-    const r=tap.getBoundingClientRect();
-    add({x:r.left+r.width/2,y:r.top+10,vx:rand(-5,5),vy:rand(-15,-10),g:.5,drag:.99,type:'img',img:'souvlaki',size:rand(38,56),life:90,fade:20,vr:rand(-.3,.3)});
-    buzz(10);
-    if(n>=T){done=true;win()}
-  });
-  async function win(){
-    num.textContent='∞'; lbl.innerHTML='Tutti quelli che ci stanno <b>+ uno</b> 🏆';
-    gsap.fromTo(num,{scale:2.4},{scale:1,duration:1.1,ease:'elastic.out(1,.3)'});
-    const r=num.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2;
-    burst(x,y,{n:80,speed:14}); burst(x,y,{n:26,imgs:['souvlaki','pita-wrap','ing-patatine'],min:36,max:54,speed:12,g:.35});
-    gsap.to(tap,{scale:0,rotation:180,duration:.5,ease:'back.in(2)'}); buzz([40,30,40,30,120]);
-    await wait(2300); res();
-  }
-})}
-
-/* ===================== CAP 4 · MAR EGEO ===================== */
-function bigWave(){return new Promise(res=>{
-  const w=document.createElement('div'); w.className='bigwave';
-  w.innerHTML='<svg viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 50 Q25 5 50 40 T100 40 T150 40 T200 40 T250 40 T300 40 T350 40 T400 40 V100 H0Z" fill="#7fe0ff"/></svg><div class="body"></div>';
-  document.body.appendChild(w); buzz([20,20,20,20,90]);
-  const foam=()=>{const y=gsap.getProperty(w,'y');for(let i=0;i<4;i++)add({x:rand(0,W()),y:y+rand(10,40),vx:rand(-2,2),vy:rand(-7,-2),g:.25,type:'dot',color:'#fff',size:rand(3,9),life:40,fade:20})};
-  gsap.timeline({onComplete:()=>{w.remove();res()}})
-    .fromTo(w,{y:H()},{y:-H()*.15,duration:.9,ease:'power2.out',onUpdate:foam})
-    .to(w,{y:-H()*1.4,duration:.9,ease:'power2.in'},'+=.25');
-})}
-function chEgeo(){return new Promise(async res=>{
-  const O=[['Mar Ionio','Quello è a ovest, dalle parti di Corfù 🙃'],['Mar Egeo',null],['Mar Tirreno','Quello è il mare di casa! Più a est 🧭'],['Mar Morto','Lì si galleggia, ma niente souvlaki 💀']];
-  const pos=[['4%',0],['52%',22],['10%',130],['56%',142]];
-  const order=shuffle([0,1,2,3]);
-  const s=scene(`<div class="panel">
-    <p class="kicker">Capitolo 4 · Geografia in costume</p>
-    <h2 class="split">Su che mare si affaccia la nostra isola?</h2>
-    <p class="in sub">Aiutino: è quello che bagna le coste orientali della Grecia.</p>
-    <div class="in bubbles">${order.map((oi,i)=>`<button class="bubble" style="left:${pos[i][0]};top:${pos[i][1]}px" data-i="${oi}">${O[oi][0]}</button>`).join('')}</div>
-  </div>`);
-  await show(s); let done=false;
-  const bs=[...s.querySelectorAll('.bubble')];
-  bs.forEach(b=>{gsap.from(b,{scale:0,duration:.9,delay:rand(.2,.6),ease:'elastic.out(1,.5)'});
-    gsap.to(b,{y:'+=14',x:'+=6',rotation:rand(-5,5),duration:rand(1.5,2.3),yoyo:true,repeat:-1,ease:'sine.inOut',delay:rand(0,1)})});
-  bs.forEach(b=>b.onclick=async()=>{
-    if(done)return; const o=O[b.dataset.i], r=b.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2;
-    if(o[1]){
-      gsap.killTweensOf(b); b.style.pointerEvents='none';
-      gsap.to(b,{scale:1.25,duration:.12,onComplete:()=>{b.style.visibility='hidden';burst(x,y,{n:36,types:['dot'],colors:['#ffffff','#bfeaff','#7fe0ff'],speed:7,g:.15,min:3,max:7})}});
-      buzz(40); toast(o[1]); return;
-    }
-    done=true; gsap.killTweensOf(b); buzz([30,30,60]);
-    gsap.to(b,{scale:1.3,duration:.5,ease:'back.out(3)',boxShadow:'0 0 60px rgba(127,224,255,.95)'});
-    burst(x,y,{n:50,colors:['#fff','#7fe0ff','#1fa3c9']});
-    toast('Mar Egeo! Acqua turchese in arrivo 🌊');
-    await wait(900); await bigWave(); res();
-  });
-})}
-
-/* ===================== CAP 5 · ZIA TECLA + OPA! ===================== */
-function shatter(el){
-  const r=el.getBoundingClientRect(), n=7, base=rand(0,Math.PI*2), cuts=[];
-  for(let i=0;i<n;i++)cuts.push(base+(i+rand(-.25,.25))*Math.PI*2/n);
-  cuts.forEach((a0,i)=>{
-    const a1=cuts[(i+1)%n]+(i===n-1?Math.PI*2:0), am=(a0+a1)/2;
-    const pt=a=>(50+75*Math.cos(a)).toFixed(1)+'% '+(50+75*Math.sin(a)).toFixed(1)+'%';
-    const jag=(50+rand(8,22)*Math.cos(am)).toFixed(1)+'% '+(50+rand(8,22)*Math.sin(am)).toFixed(1)+'%';
-    const d=document.createElement('div'); d.className='pshard';
-    d.style.clipPath='polygon(50% 50%,'+pt(a0)+','+pt(am)+','+pt(a1)+','+jag+')';
-    document.body.appendChild(d); gsap.set(d,{x:r.left,y:r.top,width:r.width,height:r.height});
-    const v=rand(70,150);
-    gsap.timeline({onComplete:()=>d.remove()})
-      .to(d,{x:'+='+Math.cos(am)*v,y:'+='+(Math.sin(am)*v-60),rotation:rand(-200,200),duration:.45,ease:'power2.out'})
-      .to(d,{y:'+='+(H()*.7),opacity:0,duration:.9,ease:'power2.in'},'-=.05');
-  });
-  burst(r.left+r.width/2,r.top+r.height/2,{n:26,types:['dot','rect'],colors:['#ffffff','#0d5eaf','#dfe9f3'],speed:9,g:.35,min:3,max:7});
-  const o=document.createElement('div'); o.className='opa'; o.textContent=pick(['OPA!','OPA!','Ωπα!']); document.body.appendChild(o);
-  gsap.set(o,{x:r.left+r.width/2,y:r.top+r.height/2,xPercent:-50,yPercent:-50});
-  gsap.timeline({onComplete:()=>o.remove()}).from(o,{scale:0,rotation:rand(-25,25),duration:.4,ease:'back.out(3)'}).to(o,{y:'-=60',opacity:0,duration:.6,delay:.25});
-}
-function chTecla(){return new Promise(async res=>{
-  const O=[['La zia greca 🇬🇷','Ecco! È esattamente l\'errore che faccio sempre io 🤦‍♂️ Riprova.'],
-    ['Una dea dell\'Olimpo ⚡','Divina sì, ma non abita sull\'Olimpo. Riprova.'],
-    ['Una marca di yogurt greco 🥣','Ti prego, non dirglielo 😂'],
-    ['La zia che NON è quella greca',null]];
-  const s=scene(`<div class="panel">
-    <p class="kicker">Capitolo 5 · Questioni di famiglia</p>
-    <h2 class="split">Chi è zia Tecla?</h2>
-    <p class="in sub">Attenzione: su questa anche io ho qualche difficoltà.</p>
-    <div class="in opts">${shuffle([0,1,2,3]).map(i=>`<button class="opt" data-i="${i}">${O[i][0]}</button>`).join('')}</div>
-    <div class="plates" hidden></div>
-  </div>`);
-  await show(s);
-  await new Promise(ok=>s.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
-    if(s.dataset.ok)return; const o=O[b.dataset.i];
-    if(o[1]){gsap.fromTo(b,{x:-12},{x:0,duration:.6,ease:'elastic.out(1,.3)'});b.style.opacity=.45;buzz(60);toast(o[1]);return}
-    s.dataset.ok=1; b.classList.add('yes'); buzz([30,30,60]);
-    const r=b.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2,{n:40,types:['star','dot'],speed:8,g:.1});
-    toast('Esatto. Lo so, lo so: le confondo sempre 😅',3000); setTimeout(ok,1500);
-  }));
-  /* per farmi perdonare: OPA! */
-  const sub=$('.sub',s), area=$('.plates',s), T=3; let broken=0;
-  await gsap.to([$('.opts',s),sub],{opacity:0,y:-20,duration:.35,ease:'power2.in'});
-  $('.opts',s).remove();
-  retitle($('h2',s),'Per farmi perdonare: rompi 3 piatti!');
-  sub.innerHTML='In Grecia si fa così. Tocca i piatti e grida <b>OPA!</b> <span class="cnt">0/3</span>';
-  gsap.to(sub,{opacity:1,y:0,duration:.5,delay:.3});
-  area.hidden=false;
-  const spots=[[3,6],[60,14],[31,128]];
-  for(let i=0;i<T;i++){
-    const b=document.createElement('button'); b.className='plate'; b.innerHTML='<img src="img/plate.webp" alt="Piatto">';
-    b.style.left=spots[i][0]+'%'; b.style.top=spots[i][1]+'px'; area.appendChild(b);
-    gsap.from(b,{y:-H()*.6,rotation:rand(-200,200),opacity:0,duration:.9,delay:.4+i*.15,ease:'back.out(1.4)'});
-    gsap.to(b,{rotation:'+='+rand(-25,25),y:'+=10',duration:rand(1.2,1.8),yoyo:true,repeat:-1,ease:'sine.inOut',delay:1.4});
-    b.addEventListener('pointerdown',e=>{
-      e.preventDefault(); if(b.dataset.x)return; b.dataset.x=1; gsap.killTweensOf(b);
-      shatter(b); b.style.visibility='hidden'; buzz([20,20,60]);
-      broken++; const c=$('.cnt',s); c.textContent=broken+'/'+T; gsap.fromTo(c,{scale:1.6},{scale:1,duration:.5,ease:'back.out(3)'});
-      gsap.fromTo(s.firstElementChild,{x:-6},{x:0,duration:.4,ease:'elastic.out(1,.3)'});
-      if(broken>=T)finish();
-    });
-  }
-  async function finish(){
-    await wait(500); flashIt(.35);
-    const r=area.getBoundingClientRect(); burst(r.left+r.width/2,r.top+r.height/2,{n:90,speed:14});
-    toast('<b>OPA!</b> Perdonato? 🍽️💙',2600); await wait(2400); res();
-  }
-})}
-
-/* ===================== CAP 6 · CON CHI ===================== */
-function chChi(){return new Promise(async res=>{
-  const O=[['Con le amiche 👯‍♀️','Ritenta, sarai più fortunata 😏'],['Da sola 🧳','Neanche per sogno.'],['Con un souvlaki gigante 🍢','Quasi. Ma il souvlaki non ti paga il volo.'],['Con Andrea ❤️',null]];
-  const s=scene(`<div class="panel">
-    <p class="kicker">Capitolo 6 · L'ultima, giuro</p>
-    <h2 class="split">Con chi ci vai?</h2>
-    <p class="in sub">Scegli bene. Alcune risposte sono… sfuggenti.</p>
-    <div class="in opts">${shuffle([0,1,2,3]).map(i=>`<button class="opt" data-i="${i}">${O[i][0]}</button>`).join('')}</div>
-  </div>`);
-  await show(s); let done=false; const hits={};
-  s.querySelectorAll('.opt').forEach(b=>{
-    const i=b.dataset.i, o=O[i];
-    if(o[1]){
-      b.addEventListener('pointerdown',e=>{
-        if(done)return; e.preventDefault(); hits[i]=(hits[i]||0)+1; buzz(30);
-        if(hits[i]>=3){toast('Ok, questa opzione l\'ho licenziata 🫡');b.style.pointerEvents='none';gsap.to(b,{y:H(),rotation:rand(-60,60),duration:1.1,ease:'power2.in'});return}
-        toast(o[1]); const pr=b.parentElement.getBoundingClientRect();
-        gsap.to(b,{x:rand(-pr.width*.22,pr.width*.22),y:rand(-60,60),rotation:rand(-12,12),duration:.35,ease:'back.out(2)'});
-      });
-    }else b.onclick=async()=>{
-      if(done)return; done=true; buzz([30,40,30,40,120]);
-      const r=b.getBoundingClientRect(); b.classList.add('yes');
-      gsap.fromTo(b,{scale:1.18},{scale:1,duration:1,ease:'elastic.out(1,.35)'});
-      burst(r.left+r.width/2,r.top+r.height/2,{n:40,imgs:['icon-cuore'],min:22,max:44,speed:12,g:.2});
-      toast('Ovviamente. Non ti libererai mai di me 😘'); await wait(2100); res();
-    };
-  });
-})}
-
-/* ===================== ANAGRAMMA ===================== */
-function chAnagram(){return new Promise(async res=>{
-  const WORD='SKIATHOS'; let L=WORD.split(''); do{L=shuffle(L)}while(L.join('')===WORD);
-  const s=scene(`<div class="panel">
-    <p class="kicker">Ultimo capitolo</p>
-    <h2 class="split">Hai tutti gli indizi. Componi la destinazione.</h2>
-    <p class="in sub">Tocca le lettere nell'ordine giusto. Gli indizi sono lassù ☝️</p>
-    <div class="in lslots">${L.map(()=>'<div class="ls"></div>').join('')}</div>
-    <div class="in tiles">${L.map(l=>`<button class="tile" data-l="${l}">${l}</button>`).join('')}</div>
-    <button class="in linkb">Fata Lina, aiutami ✨</button>
-  </div>`);
-  await show(s);
-  const slots=[...s.querySelectorAll('.ls')]; let k=0, done=false;
-  gsap.from(s.querySelectorAll('.tile'),{y:-40,rotation:()=>rand(-40,40),scale:.4,opacity:0,stagger:.06,delay:.6,ease:'back.out(2)'});
-  s.querySelectorAll('.tile').forEach(t=>t.onclick=()=>{
-    if(done||t.classList.contains('used'))return;
-    if(t.dataset.l!==WORD[k]){gsap.fromTo(t,{x:-9},{x:0,duration:.5,ease:'elastic.out(1,.25)'});t.classList.add('no');setTimeout(()=>t.classList.remove('no'),400);buzz(50);return}
-    const slot=slots[k++]; t.classList.add('used'); buzz(12);
-    const a=t.getBoundingClientRect(), b=slot.getBoundingClientRect(), f=document.createElement('div');
-    f.className='flyer tilefly'; f.textContent=t.dataset.l; document.body.appendChild(f);
-    gsap.set(f,{x:a.left,y:a.top,width:a.width,height:a.height});
-    gsap.to(f,{x:b.left,y:b.top,width:b.width,height:b.height,rotation:360,duration:.45,ease:'power3.inOut',onComplete:()=>{
-      f.remove(); slot.textContent=t.dataset.l; slot.classList.add('full');
-      gsap.fromTo(slot,{scale:1.4},{scale:1,duration:.6,ease:'elastic.out(1,.4)'});
-      sparkle(b.left+b.width/2,b.top+b.height/2,8);
-      if(slots.every(x=>x.classList.contains('full'))&&!done){done=true;win()}
-    }});
-  });
-  $('.linkb',s).onclick=()=>{
-    if(done)return; const t=[...s.querySelectorAll('.tile:not(.used)')].find(t=>t.dataset.l===WORD[k]); if(!t)return;
-    const r=t.getBoundingClientRect(); for(let i=0;i<16;i++)sparkle(r.left+rand(0,r.width),r.top+rand(0,r.height),1);
-    gsap.fromTo(t,{scale:1.35},{scale:1,duration:1,ease:'elastic.out(1,.4)'});
-  };
-  async function win(){
-    buzz([50,50,50,50,200]);
-    gsap.to(slots,{y:-12,stagger:.06,yoyo:true,repeat:1,duration:.2});
-    slots.forEach((sl,i)=>setTimeout(()=>{const r=sl.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,{n:16,speed:7})},i*70));
-    await wait(1400); res();
-  }
-})}
-
-/* ===================== FINALE ===================== */
-const PLANE='<img class="plane" src="img/plane.webp" alt="">';
-function planeBy(){return new Promise(res=>{
-  const f=document.createElement('div'); f.className='flight';
-  f.innerHTML='<div class="banner">SKIATHOS ✦ 1–4 LUGLIO</div><div class="rope"></div>'+PLANE;
-  document.body.appendChild(f); const fw=f.offsetWidth;
-  gsap.set(f,{x:-fw-20,y:H()*.3});
-  const trail=()=>{const r=f.getBoundingClientRect();add({x:r.left+rand(0,16),y:r.top+r.height*.5+rand(-10,10),vx:rand(-1,0),vy:rand(-.5,.5),g:0,drag:.97,type:'dot',color:'rgba(255,255,255,.8)',size:rand(6,14),life:50,fade:40})};
-  gsap.ticker.add(trail);
-  gsap.timeline({onComplete:()=>{gsap.ticker.remove(trail);f.remove();res()}})
-    .to(f,{x:W()+60,duration:3.6,ease:'none'},0)
-    .to(f,{y:H()*.2,duration:.9,yoyo:true,repeat:3,ease:'sine.inOut'},0)
-    .fromTo(f,{scale:.7},{scale:1.3,duration:1.8,yoyo:true,repeat:1,ease:'sine.inOut'},0)
-    .add(()=>{buzz([100,50,200,50,100]);gsap.fromTo(['#world','#stage'],{x:0,y:0},{x:'random(-7,7)',y:'random(-7,7)',duration:.05,repeat:15,yoyo:true,repeatRefresh:true,clearProps:'x,y'})},1.5);
-})}
-function tilt(el){
-  // oscillazione 3D autonoma + trascinamento orizzontale (lo scroll verticale resta libero)
-  gsap.set(el,{transformPerspective:900,force3D:true});
-  const idle=gsap.timeline({repeat:-1,yoyo:true,paused:true,defaults:{ease:'sine.inOut'}})
-    .fromTo(el,{rotationY:-9,rotationX:4},{rotationY:9,rotationX:-4,duration:3.2});
-  gsap.to(el,{rotationY:-9,rotationX:4,duration:1.6,ease:'sine.inOut',onComplete:()=>idle.play()});   // parte morbida, senza scatti
-  let drag=null;
-  el.addEventListener('pointerdown',e=>{drag={x:e.clientX,ry:gsap.getProperty(el,'rotationY')};idle.pause();gsap.killTweensOf(el,'rotationX,rotationY')});
-  el.addEventListener('pointermove',e=>{if(!drag)return;gsap.set(el,{rotationY:Math.max(-28,Math.min(28,drag.ry+(e.clientX-drag.x)*.25))})});
-  const end=()=>{if(!drag)return;drag=null;gsap.to(el,{rotationY:-9,rotationX:4,duration:.9,ease:'elastic.out(1,.5)',onComplete:()=>idle.restart()})};
-  ['pointerup','pointercancel','pointerleave'].forEach(ev=>el.addEventListener(ev,end));
-}
-async function finale(){
-  $('#hud').classList.remove('on'); gsap.to('#hud',{opacity:0,duration:.4});
-  await exitCurrent(); skyTo(1,2.2); flashIt(.6); await wait(400);
-  await planeBy();
-  const s=scene(`<div class="fin">
-    <p class="kicker">Destinazione svelata</p>
-    <div class="dest">${'SKIATHOS'.split('').map(l=>'<span>'+l+'</span>').join('')}</div>
-    <p class="geo">Sporadi · Grecia 🇬🇷</p>
-    <div class="pass">
-      <div class="pass-top"><small>Carta d'imbarco · Classe Amore</small>
-        <div class="route"><div><b>ITA</b><span>Casa nostra</span></div><div class="pl">✈︎</div><div style="text-align:right"><b>JSI</b><span>Skiathos</span></div></div></div>
-      <div class="pass-grid">
-        <div><small>Passeggera</small><strong>Valeria “Gianfranca”</strong></div>
-        <div><small>Accompagnatore</small><strong>Andrea</strong></div>
-        <div><small>Andata</small><strong>1 luglio</strong></div>
-        <div><small>Ritorno</small><strong>4 luglio</strong></div>
-        <div><small>Bagaglio</small><strong>Costume + fame</strong></div>
-        <div><small>Posto</small><strong>Accanto a me</strong></div>
-      </div>
-      <div class="barcode"></div><div class="shine"></div>
-    </div>
-    <div class="panel">
-      <p class="msg">Un'isola minuscola, mare turchese, aerei a un passo dalla testa e una quantità di <b>pita, patatine e souvlaki</b> ancora tutta da calcolare.</p>
-      <p class="msg">Fata Lina sarebbe fiera di noi 🧚‍♀️</p>
-      <p class="love">Ti amo. Prepara la valigia 💙</p>
-      <button class="btn" id="again">Rivivi la missione 🔁</button>
-    </div>
-  </div>`);
-  s.classList.add('final'); cur=s; stage.appendChild(s);
-  const letters=s.querySelectorAll('.dest span');
-  gsap.timeline()
-    .from(letters,{y:-H()*.7,rotation:()=>rand(-50,50),opacity:0,duration:1.2,ease:'bounce.out',stagger:.08},0)
-    .add(()=>{cannon(true);cannon(false);flashIt(.4);buzz([80,40,80,40,200])},.5)
-    .from($('.kicker',s),{opacity:0,y:-10,duration:.5},.2)
-    .from($('.geo',s),{opacity:0,y:10,duration:.5},1.3)
-    .fromTo($('.pass',s),{y:150,scale:.82,rotation:-7,opacity:0},{y:0,scale:1,rotation:0,opacity:1,duration:1.1,ease:'expo.out'},1.5)
-    .from($('.fin .panel',s),{opacity:0,y:30,duration:.8,ease:'expo.out'},2.4)
-    .add(()=>tilt($('.pass',s)),2.7);
-  gsap.to(letters,{y:-8,duration:1.4,stagger:{each:.1,repeat:-1,yoyo:true},ease:'sine.inOut',delay:2.6});
-  for(let i=0;i<8;i++)setTimeout(()=>firework(rand(W()*.15,W()*.85),rand(H()*.08,H()*.4)),900+i*520);
-  setTimeout(()=>imgRain(['pita-wrap','souvlaki','ing-patatine','icon-grecia','icon-cuore','icon-pino'],36),2800);
-  $('#again',s).onclick=()=>{location.hash='';location.reload()};
-}
-
 /* ===================== regia ===================== */
-const CHAPTERS=[chPita,chFata,chSouvlaki,chEgeo,chTecla,chChi];
+const _lm=letterMoment;
+letterMoment=async(...a)=>{await _lm(...a);checkBoard()};
 async function main(){
-  resize(); requestAnimationFrame(drawStars);
-  const j=location.hash.slice(1);                     // scorciatoie di test: #c1…#c6, #anagramma, #fine
-  let from=0;
+  resize(); requestAnimationFrame(drawStars); preload(PRE);
+  const j=location.hash.slice(1);
+  // scorciatoie di prova: #reset, #stanza, #cucina, #gate, #fine
+  if(j==='reset'){localStorage.removeItem(KEY);S=fresh();history.replaceState(null,'',location.pathname)}
+  if(j==='stanza'){S=fresh();S.act=1}
+  if(j==='lavagna'){S=fresh();S.act=1;['luce','pacco','calendario','cassetto','armadio','valigia'].forEach(k=>S.done[k]=1);S.letters='OVIAGGI'.split('');S.inv=['biglietto','valigia']}
+  if(j==='cucina'){S=fresh();S.act=2;S.inv=['biglietto','valigia']}
+  if(j==='gate'){S=fresh();S.act=3;S.inv=['biglietto','valigia','pita','lettera']}
   if(j==='fine'){world.t=.9;paintSky();return finale()}
-  if(j==='anagramma')from=6; else if(/^c[1-6]$/.test(j))from=+j[1]-1;
-  if(!from){await intro()}
-  hudIn();
-  for(let i=0;i<from;i++){slotEls[i].innerHTML='<img src="'+src(CLUES[i][0])+'" alt="">';slotEls[i].classList.add('full');slotEls[i].onclick=()=>toast(CLUES[i][1],3800)}
-  skyTo(.12+from*.13,from?.01:2.6);
-  for(let i=from;i<CHAPTERS.length;i++){await CHAPTERS[i]();await clue(i);skyTo(.12+(i+1)*.13)}
-  await chAnagram();
-  await finale();
+  if(S.act===0){
+    await intro(); await exitCurrent(); S.act=1; save();
+    const hide=await actCard('Atto I','Che cos\'è?','Prima di tutto, devi capire che regalo è.');
+    enterRoom('stanza'); hide(); return;
+  }
+  if(S.act===1){enterRoom('stanza');setTimeout(()=>has('luce')&&toast('Bentornata! Riprendi da dove eri rimasta ✨',2600),800);checkBoard()}
+  else if(S.act===2)enterRoom('cucina');
+  else if(S.act===3)enterRoom('gate');
+  else{world.t=.9;paintSky();finale()}
 }
 main();
 </script>
