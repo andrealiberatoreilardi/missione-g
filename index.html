@@ -70,9 +70,11 @@ h3{font-size:clamp(21px,5.6vw,26px)}
   background:radial-gradient(circle,#fff 0 18%,rgba(255,236,170,.9) 26%,rgba(255,217,138,.35) 48%,transparent 70%);animation:glint 2.4s ease-in-out infinite;pointer-events:none}
 .hs.done::after{opacity:0;animation:none}
 .hs.off::after{display:none}
+.hs.off.near::after{display:block;width:40px;height:40px;margin:-20px 0 0 -20px}
 @keyframes glint{0%,100%{transform:scale(.55);opacity:.45}50%{transform:scale(1.15);opacity:1}}
-.torch{position:absolute;inset:0;pointer-events:none;--x:50%;--y:55%;
-  background:radial-gradient(circle 95px at var(--x) var(--y),rgba(255,240,200,.06) 0,rgba(3,5,16,.35) 55%,rgba(2,3,12,.975) 100%)}
+.hs.near{z-index:3}
+.torch{position:absolute;inset:0;pointer-events:none;z-index:2;--x:50%;--y:55%;
+  background:radial-gradient(circle 120px at var(--x) var(--y),rgba(255,240,200,.08) 0,rgba(3,5,16,.3) 55%,rgba(2,3,12,.975) 100%)}
 .pcard{position:absolute;width:15%;aspect-ratio:1.45;transform:translate(-50%,-50%) rotate(var(--r,0deg));border:none;padding:3px;border-radius:4px;background:#fffdf5;box-shadow:0 6px 14px rgba(0,0,0,.4)}
 .pcard i{display:block;width:100%;height:100%;border-radius:2px;background:linear-gradient(135deg,#7fe0ff,#1fa3c9 60%,#0d5eaf)}
 .pcard::after{content:'';position:absolute;inset:-8px;border-radius:10px;box-shadow:0 0 0 2px rgba(255,217,138,.0);animation:pglow 2.2s ease-in-out infinite}
@@ -619,7 +621,7 @@ function enterRoom(key){
     ${key==='gate'?POSTS.map(p=>`<button class="pcard" data-post="${p.id}" style="left:${p.x}%;top:${p.y}%;--r:${p.r}deg" aria-label="cartolina"><i></i></button>`).join(''):''}
     ${key==='stanza'&&!has('luce')?'<div class="torch"></div>':''}</div></div>`;
   $('#roomHost').appendChild(room); fitRoom();
-  $$('.hs',room).forEach(b=>b.onclick=e=>{if(key==='stanza'&&!has('luce')&&b.dataset.id!=='luce')return;ACT[b.dataset.id](b,e)});
+  $$('.hs',room).forEach(b=>b.onclick=e=>{if(key==='stanza'&&!has('luce'))return;ACT[b.dataset.id](b,e)});
   $$('.pcard',room).forEach(b=>b.onclick=()=>postcard(b));
   refreshRoom();
   if(key==='stanza'&&!has('luce'))darkMode();
@@ -636,12 +638,35 @@ function refreshRoom(){
 
 /* ===================== ATTO I · la stanza ===================== */
 function darkMode(){
-  const cv=$('.cv',room), d=$('.torch',cv); let moved=0, lastT=0;
-  const mv=e=>{const r=cv.getBoundingClientRect();d.style.setProperty('--x',(e.clientX-r.left)+'px');d.style.setProperty('--y',(e.clientY-r.top)+'px');moved++};
-  cv.addEventListener('pointermove',mv); cv.addEventListener('pointerdown',mv);
-  cv.addEventListener('pointerdown',e=>{if(has('luce')||e.target.dataset.id==='luce')return;const t=Date.now();if(t-lastT>2500){lastT=t;toast(pick(['Buio pesto…','Qui niente. Continua a cercare 🔦','Mmh, solo buio.']),1600)}});
-  setTimeout(()=>{if(!has('luce'))toast('Mmh, è buio. Trascina il dito per fare luce 🔦 e trova l\'interruttore.',4200)},900);
-  room._unmv=()=>{cv.removeEventListener('pointermove',mv)};
+  // Al buio: la scena non scorre, il dito muove solo la luce (un po' sopra il dito, così si vede cosa illumina)
+  const cv=$('.cv',room), d=$('.torch',cv), sc=$('.scroller',room), sw=$('.hs[data-id=luce]',cv);
+  sc.style.overflowX='hidden'; cv.style.touchAction='none';
+  requestAnimationFrame(()=>{sc.scrollLeft=(cv.clientWidth-sc.clientWidth)/2});
+  let lastT=0, down=null, travel=0;
+  const place=e=>{
+    const r=cv.getBoundingClientRect(), up=e.pointerType==='mouse'?0:70;
+    const x=e.clientX-r.left, y=e.clientY-r.top-up;
+    d.style.setProperty('--x',x+'px'); d.style.setProperty('--y',y+'px');
+    const [sx,sy]=center(sw), near=Math.hypot(sx-r.left-x,sy-r.top-y)<95;
+    if(near&&!sw.classList.contains('near')){buzz(12)}
+    sw.classList.toggle('near',near);
+  };
+  const pd=e=>{down=[e.clientX,e.clientY];travel=0;try{cv.setPointerCapture(e.pointerId)}catch(_){};place(e)};
+  const pm=e=>{if(down)travel+=Math.abs(e.movementX||0)+Math.abs(e.movementY||0);if(down||e.pointerType==='mouse')place(e)};
+  const pu=e=>{
+    if(!down)return; const moved=Math.hypot(e.clientX-down[0],e.clientY-down[1])>12||travel>12; down=null;
+    // tocco secco sull'interruttore: accendi (anche se il dito copre la luce)
+    const r=sw.getBoundingClientRect();
+    if(!moved&&e.clientX>r.left-10&&e.clientX<r.right+10&&e.clientY>r.top-10&&e.clientY<r.bottom+10){ACT.luce(sw);return}
+    const t=Date.now(); if(!moved&&t-lastT>2500){lastT=t;toast(pick(['Buio pesto… trascina il dito 🔦','Qui niente. Continua a cercare 🔦','Mmh, solo buio.']),1600)}
+  };
+  cv.addEventListener('pointerdown',pd); cv.addEventListener('pointermove',pm);
+  cv.addEventListener('pointerup',pu); cv.addEventListener('pointercancel',()=>down=null);
+  setTimeout(()=>{if(!has('luce'))toast('Mmh, è buio. Tieni il dito sullo schermo e trascinalo: è una torcia 🔦',4200)},900);
+  // piccolo "giro" automatico della torcia per far capire che si muove
+  const demo={x:.3,y:.6}; gsap.to(demo,{x:.7,y:.45,duration:1.6,delay:1.2,yoyo:true,repeat:1,ease:'sine.inOut',
+    onUpdate:()=>{if(down)return;const w=cv.clientWidth,h=cv.clientHeight;d.style.setProperty('--x',demo.x*w+'px');d.style.setProperty('--y',demo.y*h+'px')}});
+  room._unmv=()=>{cv.removeEventListener('pointerdown',pd);cv.removeEventListener('pointermove',pm);cv.removeEventListener('pointerup',pu);sc.style.overflowX='';cv.style.touchAction='';sw.classList.remove('near')};
 }
 const ACT={};
 ACT.luce=b=>{
